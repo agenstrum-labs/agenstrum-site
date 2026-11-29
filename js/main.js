@@ -140,3 +140,65 @@ document.addEventListener('keydown', e => {
   });
   document.body.classList.remove('has-expanded');
 });
+
+// Newsletter subscription (footer on every page). Submissions go to the same
+// FormSubmit inbox as the contact form, tagged type=newsletter_subscription,
+// with the language, source page and consent time, so the list can be built
+// from them. Sends in the background; falls back to a normal form post.
+const nlText = (key, en) => (window.AgenstrumI18n && AgenstrumI18n.t && AgenstrumI18n.t(key)) || en;
+const NL = {
+  sending: ['nl.sending', 'Subscribing…'],
+  ok: ['nl.ok', 'Thanks! You’re subscribed. Watch your inbox for news from AGENSTRUM Labs.'],
+  invalid: ['nl.invalid', 'Please enter a valid email address.'],
+  err: ['nl.err', 'Something went wrong. Please try again, or write to us from the Contact page.']
+};
+const nlMsg = k => nlText(NL[k][0], NL[k][1]);
+const currentLang = () => (window.AgenstrumI18n && AgenstrumI18n.current) || 'en';
+
+document.querySelectorAll('.newsletter-form').forEach(form => {
+  const email = form.querySelector('input[type="email"]');
+  const btn = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('.fn-status');
+  const say = (key, kind) => {
+    status.hidden = false;
+    status.textContent = nlMsg(key);
+    status.className = 'fn-status' + (kind ? ' is-' + kind : '');
+  };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (form.elements._honey.value) return;
+    if (!email.value || !email.checkValidity()) { say('invalid', 'error'); email.focus(); return; }
+    form.elements.language.value = currentLang();
+    form.elements.source_page.value = location.pathname + location.search;
+    form.elements.subscribed_at.value = new Date().toISOString();
+    btn.disabled = true;
+    say('sending');
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form)
+    })
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(d => {
+        if (d && (d.success === true || d.success === 'true')) { say('ok', 'ok'); form.reset(); }
+        else return Promise.reject(d);
+      })
+      .catch(() => { form.submit(); })   // fall back to a regular post (redirects to ?subscribed)
+      .finally(() => { btn.disabled = false; });
+  });
+});
+if (new URLSearchParams(location.search).has('subscribed')) {
+  const st = document.querySelector('.newsletter-form .fn-status');
+  if (st) {
+    st.hidden = false; st.className = 'fn-status is-ok'; st.textContent = nlMsg('ok');
+    setTimeout(() => document.getElementById('newsletter-signup').scrollIntoView({ block: 'center' }), 60);
+  }
+}
+
+// Contact form: record consent when the newsletter box is ticked
+const contactForm = document.getElementById('contact-form');
+if (contactForm && contactForm.elements.newsletter) {
+  contactForm.addEventListener('submit', () => {
+    const on = contactForm.elements.newsletter.checked;
+    contactForm.elements.newsletter_consent_at.value = on ? new Date().toISOString() : '';
+    contactForm.elements._subject.value = 'AGENSTRUM Labs — New website inquiry' + (on ? ' (+ newsletter subscription)' : '');
+  });
+}

@@ -116,6 +116,12 @@
               <label for="message" data-i18n="f.msg">What would you like to achieve?</label>
               <textarea id="message" name="message" rows="5" data-i18n-ph="f.msg.ph" placeholder="e.g., Reduce inventory 20% while holding 99% service…"></textarea>
             </div>
+            <input type="hidden" name="newsletter_consent_at" value="" />
+            <label class="check" for="newsletter">
+              <input id="newsletter" name="newsletter" type="checkbox" value="yes" />
+              <span class="check-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+              <span class="check-text"><strong data-i18n="f.nl">Subscribe to AGENSTRUM Labs news</strong> <span data-i18n="f.nl.d">Get our latest resources, product updates, and events by email. At most once a week; unsubscribe at any time.</span></span>
+            </label>
             <button class="btn btn-primary" type="submit" data-i18n="f.send">Send message</button>
           </form>
         </div>
@@ -123,6 +129,31 @@
     </main>
 
     <footer class="site-footer">
+      <div class="container foot-news" id="newsletter-signup">
+        <div class="fn-copy">
+          <p class="fn-eyebrow" data-i18n="nl.eyebrow">Newsletter</p>
+          <h2 class="fn-title" data-i18n="nl.title">Stay ahead of the agentic supply chain.</h2>
+          <p class="fn-sub" data-i18n="nl.sub">New videos, white papers, tools, and news from AGENSTRUM Labs, delivered to your inbox. At most once a week.</p>
+        </div>
+        <form class="newsletter-form" action="https://formsubmit.co/amz@agenstrum.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="AGENSTRUM Labs — Newsletter subscription" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://www.agenstrum.com/?subscribed" />
+          <input type="hidden" name="type" value="newsletter_subscription" />
+          <input type="hidden" name="language" value="en" />
+          <input type="hidden" name="source_page" value="" />
+          <input type="hidden" name="subscribed_at" value="" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          <div class="fn-row">
+            <label class="sr-only" for="nl-email-contact" data-i18n="f.email">Email</label>
+            <input id="nl-email-contact" name="email" type="email" required autocomplete="email" placeholder="you@company.com" data-i18n-ph="f.email.ph" />
+            <button class="btn btn-primary" type="submit" data-i18n="nl.btn">Subscribe</button>
+          </div>
+          <p class="fn-note" data-i18n="nl.note">By subscribing, you agree to receive emails from AGENSTRUM Labs. Unsubscribe at any time.</p>
+          <p class="fn-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
       <div class="container footer">
         <div class="foot-brand">
           <img src="assets/emblem.png" alt="" width="36" height="36" />
