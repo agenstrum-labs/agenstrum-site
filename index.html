@@ -90,6 +90,14 @@
               <a href="contact.html" class="btn btn-primary" data-i18n="hero.cta1">Request a demo</a>
               <a href="solutions.html" class="btn btn-ghost" data-i18n="hero.cta2">Explore solutions</a>
             </div>
+            <form class="site-search" role="search" action="resources.html" autocomplete="off">
+              <label class="sr-only" for="site-q" data-i18n="ss.label">Search the AGENSTRUM Labs site</label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="site-q" name="q" type="search" spellcheck="false" placeholder="Search solutions, videos, and topics…" data-i18n-ph="ss.ph"
+                     role="combobox" aria-expanded="false" aria-controls="site-results" aria-autocomplete="list" />
+              <kbd aria-hidden="true">/</kbd>
+              <div class="ss-results" id="site-results" role="listbox" hidden></div>
+            </form>
           </div>
         </div>
         <div class="twin-stage" aria-hidden="true"></div>
@@ -191,6 +199,7 @@
 
     <script src="js/i18n.js"></script>
     <script src="js/twin.js"></script>
+    <script src="js/site-search.js"></script>
     <script src="js/main.js"></script>
   </body>
 </html>
