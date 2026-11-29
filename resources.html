@@ -76,27 +76,219 @@
     </header>
 
     <main id="main">
-      <!-- Resources -->
-      <section id="resources" class="section">
+      <!-- Resources: library intro -->
+      <section class="res-hero" aria-labelledby="res-title">
+        <div class="container res-hero-inner">
+          <div class="res-hero-copy">
+            <p class="eyebrow"><span>05</span><span data-i18n="rh.eyebrow">Resource library</span></p>
+            <h1 id="res-title" data-i18n="rh.title">See agentic AI at work in the supply chain.</h1>
+            <p class="lead" data-i18n="rh.lead">Product demos, solution briefs, and engineering deep dives from AGENSTRUM Labs. Watch how our agents and optimization models turn data and conversations into decisions you can trust.</p>
+            <div class="cta">
+              <a href="#library" class="btn btn-primary" data-i18n="rh.cta1">Browse the library</a>
+              <a href="contact.html" class="btn btn-ghost" data-i18n="rh.cta2">Request a demo</a>
+            </div>
+          </div>
+          <ul class="res-stats">
+            <li><strong>9</strong><span data-i18n="rs.videos">videos</span></li>
+            <li><strong>40</strong><span data-i18n="rs.minutes">minutes of content</span></li>
+            <li><strong>6</strong><span data-i18n="rs.areas">solution areas</span></li>
+            <li><strong>3</strong><span data-i18n="rs.deep">deep dives</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Featured demo -->
+      <section class="section res-featured" aria-labelledby="rf-title">
         <div class="container">
-          <header class="section-head">
-            <p class="eyebrow"><span>05</span><span data-i18n="res.eyebrow">Resources</span></p>
-            <h2 class="section-title" data-i18n="res.title">Resources</h2>
-            <p class="section-subtitle" data-i18n="res.sub">Videos, tutorials, white papers, and tools on agentic AI for the supply chain.</p>
-          </header>
-          <figure class="feature-video">
-            <div class="video-frame">
-              <video controls playsinline preload="metadata" poster="assets/video/agenstrum-autonomous-by-design-poster.jpg" aria-labelledby="video-title">
-                <source src="assets/video/agenstrum-autonomous-by-design.mp4" type="video/mp4" />
+          <p class="eyebrow"><span>★</span><span data-i18n="rf.eyebrow">Featured demo</span></p>
+          <article class="rf" id="network-optimization-studio">
+            <div class="rf-media">
+              <video controls playsinline preload="metadata" poster="assets/video/resources/network-optimization-studio-poster.jpg" aria-labelledby="rf-title">
+                <source src="assets/video/resources/network-optimization-studio.mp4" type="video/mp4" />
               </video>
             </div>
-            <figcaption>
-              <span class="video-meta"><span class="pulse" aria-hidden="true"></span><span data-i18n="vid.meta">Watch · 7 min</span></span>
-              <h3 id="video-title">Autonomous by Design</h3>
-              <p data-i18n="vid.d">How agentic AI and operations research rebuild the supply chain, and how our agents plan, negotiate, and execute across every echelon.</p>
-            </figcaption>
-          </figure>
-          <h3 class="res-head" data-i18n="res.more">More on the way</h3>
+            <div class="rf-body">
+              <div class="rf-meta"><span class="vtag" data-i18n="tag.demo">Platform demo</span><span class="vdur-inline">10:16</span></div>
+              <h2 id="rf-title">Designing a Better Supply Chain Network, Step by Step</h2>
+              <p class="rf-kicker" data-i18n="rf.kicker">Inside the AGENSTRUM Labs Network Optimization Studio</p>
+              <p data-i18n="rf.desc">Which warehouses should you run, which should you open or close, and how should every product reach every store? Follow one complete study: AI agents turn a kickoff meeting into precise requirements, people approve every rule and dataset, and an optimization solver finds the answer, tested against the future and explained for leadership.</p>
+              <div class="rf-foot">
+                <a class="btn btn-primary" href="contact.html" data-i18n="rf.cta">Optimize your network</a>
+                <p class="rf-note" data-i18n="rf.note">Worked example: Magnolia Garden Supply Co., a fictional company with synthetic data.</p>
+              </div>
+            </div>
+            <div class="rf-detail">
+              <div>
+                <h3 class="rf-steps-head" data-i18n="rf.steps">What you’ll see</h3>
+                <ol class="rf-steps">
+                  <li><span class="n">01</span><span data-i18n="rf.s1">Load the network from Excel, checked and approved by a person</span></li>
+                  <li><span class="n">02</span><span data-i18n="rf.s2">AI agents turn a meeting transcript into traceable requirements</span></li>
+                  <li><span class="n">03</span><span data-i18n="rf.s3">Review and lock the data and every rule before solving</span></li>
+                  <li><span class="n">04</span><span data-i18n="rf.s4">A mixed-integer solver finds the lowest-cost network</span></li>
+                  <li><span class="n">05</span><span data-i18n="rf.s5">Stress-test the plan with what-if scenarios</span></li>
+                  <li><span class="n">06</span><span data-i18n="rf.s6">Share a leadership-ready report in Word</span></li>
+                </ol>
+              </div>
+              <ul class="rf-figs">
+                <li><strong>280</strong><span data-i18n="rf.f1">yes-or-no decisions</span></li>
+                <li><strong>1,596</strong><span data-i18n="rf.f2">variables in the model</span></li>
+                <li><strong>~1 s</strong><span data-i18n="rf.f3">to solve</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Video library -->
+      <section id="library" class="section alt res-library" aria-labelledby="lib-title">
+        <div class="container">
+          <header class="lib-head">
+            <div>
+              <p class="eyebrow"><span>▶</span><span data-i18n="lib.eyebrow">Video library</span></p>
+              <h2 class="section-title" id="lib-title" data-i18n="lib.title">Watch, learn, and see what’s possible</h2>
+              <p class="section-subtitle" data-i18n="lib.sub">Short briefs on each solution and deep dives into how we design, build, and govern agentic systems. All videos are narrated in English.</p>
+            </div>
+            <div class="filters" role="group" aria-label="Filter videos" data-i18n-aria="lib.filter">
+              <button type="button" class="chip" aria-pressed="true" data-filter="all"><span data-i18n="f.all">All</span><b>9</b></button>
+              <button type="button" class="chip" aria-pressed="false" data-filter="deep"><span data-i18n="f.deep">Deep dives</span><b>3</b></button>
+              <button type="button" class="chip" aria-pressed="false" data-filter="brief"><span data-i18n="f.brief">Solution briefs</span><b>6</b></button>
+            </div>
+          </header>
+          <div class="vgrid">
+            <article class="vcard" id="v-network-optimization-studio" data-cat="deep">
+              <button class="vthumb" type="button" data-src="assets/video/resources/network-optimization-studio.mp4" data-poster="assets/video/resources/network-optimization-studio-poster.jpg">
+                <img src="assets/video/resources/network-optimization-studio-poster.jpg" alt="" loading="lazy" width="960" height="540" />
+                <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="vdur">10:16</span>
+                <span class="sr-only"><span data-i18n="ui.play">Play video</span>: Designing a Better Supply Chain Network, Step by Step</span>
+              </button>
+              <div class="vbody">
+                <span class="vtag" data-i18n="tag.demo">Platform demo</span>
+                <h3>Designing a Better Supply Chain Network, Step by Step</h3>
+                <p data-i18n="v.nos.d">Inside the Network Optimization Studio: one complete study, from an Excel template and a meeting transcript to an optimal, stress-tested network and a report for leadership.</p>
+                <a class="vlink" href="contact.html"><span data-i18n="l.nos">Talk to us about your network</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+            <article class="vcard" id="v-hypervelocity-engineering" data-cat="deep">
+              <button class="vthumb" type="button" data-src="assets/video/resources/hypervelocity-engineering.mp4" data-poster="assets/video/resources/hypervelocity-engineering-poster.jpg">
+                <img src="assets/video/resources/hypervelocity-engineering-poster.jpg" alt="" loading="lazy" width="960" height="540" />
+                <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="vdur">6:30</span>
+                <span class="sr-only"><span data-i18n="ui.play">Play video</span>: Hypervelocity Engineering Explained</span>
+              </button>
+              <div class="vbody">
+                <span class="vtag" data-i18n="tag.eng">Engineering</span>
+                <h3>Hypervelocity Engineering Explained</h3>
+                <p data-i18n="v.hve.d">How AI accelerates the whole software lifecycle with governance built in: AI carries the rules, humans keep the judgment, and HVE Core runs every change through research, planning, implementation, and review.</p>
+                <a class="vlink" href="hve.html"><span data-i18n="l.hve">Explore HVE</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+            <article class="vcard" id="v-autonomous-by-design" data-cat="deep">
+              <button class="vthumb" type="button" data-src="assets/video/agenstrum-autonomous-by-design.mp4" data-poster="assets/video/agenstrum-autonomous-by-design-poster.jpg">
+                <img src="assets/video/agenstrum-autonomous-by-design-poster.jpg" alt="" loading="lazy" width="960" height="540" />
+                <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="vdur">7:52</span>
+                <span class="sr-only"><span data-i18n="ui.play">Play video</span>: Autonomous by Design</span>
+              </button>
+              <div class="vbody">
+                <span class="vtag" data-i18n="tag.vision">Vision</span>
+                <h3>Autonomous by Design</h3>
+                <p data-i18n="v.abd.d">How agentic AI and operations research rebuild the supply chain, and how our agents plan, negotiate, and execute across every echelon.</p>
+                <a class="vlink" href="solutions.html"><span data-i18n="l.sol">Explore solutions</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+            <article class="vcard" id="v-a1" data-cat="brief">
+              <button class="vthumb" type="button" data-src="assets/video/services/a1-smart-purchasing.mp4" data-poster="assets/video/services/a1-smart-purchasing-poster.jpg">
+                <img src="assets/video/services/a1-smart-purchasing-poster.jpg" alt="" loading="lazy" width="960" height="540" />
+                <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="vdur">2:52</span>
+                <span class="sr-only"><span data-i18n="ui.play">Play video</span>: Smart Purchasing: Agentic AI for Supply Chain Buying</span>
+              </button>
+              <div class="vbody">
+                <span class="vtag"><span data-i18n="tag.brief">Solution brief</span> · A1</span>
+                <h3>Smart Purchasing: Agentic AI for Supply Chain Buying</h3>
+                <p data-i18n="v.a1.d">Buying decisions, made autonomously and governed by you.</p>
+                <a class="vlink" href="solutions.html#a1"><span data-i18n="l.brief">See the solution</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+            <article class="vcard" id="v-a2" data-cat="brief">
+              <button class="vthumb" type="button" data-src="assets/video/services/a2-multi-echelon-planning.mp4" data-poster="assets/video/services/a2-multi-echelon-planning-poster.jpg">
+                <img src="assets/video/services/a2-multi-echelon-planning-poster.jpg" alt="" loading="lazy" width="960" height="540" />
+                <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="vdur">2:09</span>
+                <span class="sr-only"><span data-i18n="ui.play">Play video</span>: Stop Stacking Safety Stock</span>
+              </button>
+              <div class="vbody">
+                <span class="vtag"><span data-i18n="tag.brief">Solution brief</span> · A2</span>
+                <h3>Stop Stacking Safety Stock</h3>
+                <p data-i18n="v.a2.d">Agentic AI for multi-echelon planning: one network, one plan.</p>
+                <a class="vlink" href="solutions.html#a2"><span data-i18n="l.brief">See the solution</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+            <article class="vcard" id="v-a3" data-cat="brief">
+              <button class="vthumb" type="button" data-src="assets/video/services/a3-inventory-allocation.mp4" data-poster="assets/video/services/a3-inventory-allocation-poster.jpg">
+                <img src="assets/video/services/a3-inventory-allocation-poster.jpg" alt="" loading="lazy" width="960" height="540" />
+                <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="vdur">2:33</span>
+                <span class="sr-only"><span data-i18n="ui.play">Play video</span>: Inventory Allocation: Right Unit, Right Place</span>
+              </button>
+              <div class="vbody">
+                <span class="vtag"><span data-i18n="tag.brief">Solution brief</span> · A3</span>
+                <h3>Inventory Allocation: Right Unit, Right Place</h3>
+                <p data-i18n="v.a3.d">The right unit, in the right place, in real time.</p>
+                <a class="vlink" href="solutions.html#a3"><span data-i18n="l.brief">See the solution</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+            <article class="vcard" id="v-a4" data-cat="brief">
+              <button class="vthumb" type="button" data-src="assets/video/services/a4-risk-and-resilience.mp4" data-poster="assets/video/services/a4-risk-and-resilience-poster.jpg">
+                <img src="assets/video/services/a4-risk-and-resilience-poster.jpg" alt="" loading="lazy" width="960" height="540" />
+                <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="vdur">2:25</span>
+                <span class="sr-only"><span data-i18n="ui.play">Play video</span>: Risk &amp; Resilience: Signal to Ranked Response</span>
+              </button>
+              <div class="vbody">
+                <span class="vtag"><span data-i18n="tag.brief">Solution brief</span> · A4</span>
+                <h3>Risk &amp; Resilience: Signal to Ranked Response</h3>
+                <p data-i18n="v.a4.d">An agent that turns a disruption signal into a ranked response in minutes.</p>
+                <a class="vlink" href="solutions.html#a4"><span data-i18n="l.brief">See the solution</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+            <article class="vcard" id="v-a5" data-cat="brief">
+              <button class="vthumb" type="button" data-src="assets/video/services/a5-network-optimization.mp4" data-poster="assets/video/services/a5-network-optimization-poster.jpg">
+                <img src="assets/video/services/a5-network-optimization-poster.jpg" alt="" loading="lazy" width="960" height="540" />
+                <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="vdur">2:24</span>
+                <span class="sr-only"><span data-i18n="ui.play">Play video</span>: Network Design That Stays Current</span>
+              </button>
+              <div class="vbody">
+                <span class="vtag"><span data-i18n="tag.brief">Solution brief</span> · A5</span>
+                <h3>Network Design That Stays Current</h3>
+                <p data-i18n="v.a5.d">Cost, carbon, and service, optimized continuously.</p>
+                <a class="vlink" href="solutions.html#a5"><span data-i18n="l.brief">See the solution</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+            <article class="vcard" id="v-a6" data-cat="brief">
+              <button class="vthumb" type="button" data-src="assets/video/services/a6-performance-management.mp4" data-poster="assets/video/services/a6-performance-management-poster.jpg">
+                <img src="assets/video/services/a6-performance-management-poster.jpg" alt="" loading="lazy" width="960" height="540" />
+                <span class="vplay" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+                <span class="vdur">2:29</span>
+                <span class="sr-only"><span data-i18n="ui.play">Play video</span>: From Monitoring to Managing: The Agentic Supply Chain</span>
+              </button>
+              <div class="vbody">
+                <span class="vtag"><span data-i18n="tag.brief">Solution brief</span> · A6</span>
+                <h3>From Monitoring to Managing: The Agentic Supply Chain</h3>
+                <p data-i18n="v.a6.d">From weeks-late alerts to actionable insight in minutes.</p>
+                <a class="vlink" href="solutions.html#a6"><span data-i18n="l.brief">See the solution</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coming next -->
+      <section class="section res-next" aria-labelledby="next-title">
+        <div class="container">
+          <p class="eyebrow"><span>+</span><span id="next-title" data-i18n="res.more">More on the way</span></p>
           <div class="grid three resources">
             <article class="resource-card">
               <span class="res-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span>
@@ -119,6 +311,28 @@
           </div>
         </div>
       </section>
+
+      <!-- Call to action -->
+      <section class="section band res-cta">
+        <div class="container res-cta-inner">
+          <div>
+            <h2 class="section-title" data-i18n="cta.title">Bring us your network and one meeting’s worth of questions.</h2>
+            <p class="section-subtitle" data-i18n="cta.sub">We’ll show you what your supply chain could look like, with the agents, the model, and the trade-offs in plain view.</p>
+          </div>
+          <div class="cta">
+            <a href="contact.html" class="btn btn-primary" data-i18n="hero.cta1">Request a demo</a>
+            <a href="solutions.html" class="btn btn-ghost" data-i18n="hero.cta2">Explore solutions</a>
+          </div>
+        </div>
+      </section>
+
+      <dialog class="vmodal" aria-labelledby="vm-title">
+        <div class="vm-inner">
+          <button class="vm-close" type="button" aria-label="Close" data-i18n-aria="ui.close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <div class="vm-video"><video controls playsinline></video></div>
+          <div class="vm-meta"><span class="vtag"></span><h3 id="vm-title"></h3><p></p></div>
+        </div>
+      </dialog>
     </main>
 
     <footer class="site-footer">
@@ -149,5 +363,6 @@
 
     <script src="js/i18n.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/resources.js"></script>
   </body>
 </html>
