@@ -1,8 +1,8 @@
 // AGENSTRUM Labs — coming-soon placeholder.
 //
 // A live 3D digital twin of a metropolitan supply chain drawn on a tilted,
-// unlabeled map (shoreline, highways, rivers, city lights; geography loosely
-// modelled on a lakeside metro area). The AGENSTRUM emblem splits into its four
+// unlabeled map (coastline, bay, highways, rivers, city lights; geography
+// loosely modelled on a coastal metro area and its southern coast). The AGENSTRUM emblem splits into its four
 // orchestration agents, one per echelon (suppliers, hubs, DCs, points of sale),
 // which deploy the network: 50 suppliers, 2 hubs, 5 DCs and 100 points of sale.
 // Material moves on the ground; information arcs through the air, upstream.
@@ -42,35 +42,39 @@
   function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
 
   // ---------- geography (lat, lon); approximate, unlabeled ----------
-  const EXT = { latMin: 41.36, latMax: 42.50, lonMin: -88.62, lonMax: -87.08 };
-  const SHORE = [[42.62,-87.80],[42.50,-87.80],[42.42,-87.81],[42.36,-87.82],[42.30,-87.83],[42.25,-87.81],[42.20,-87.79],[42.15,-87.76],[42.10,-87.72],[42.06,-87.68],[42.02,-87.67],[41.98,-87.65],[41.94,-87.633],[41.90,-87.62],[41.87,-87.612],[41.84,-87.60],[41.80,-87.58],[41.77,-87.56],[41.74,-87.545],[41.71,-87.525],[41.69,-87.51],[41.68,-87.47],[41.66,-87.43],[41.64,-87.40],[41.625,-87.35],[41.615,-87.28],[41.62,-87.20],[41.64,-87.12],[41.67,-87.02],[41.71,-86.92]];
-  const LAKE = SHORE.concat([[41.71,-86.30],[42.62,-86.30]]);
+  const EXT = { latMin: -20.95, latMax: -19.86, lonMin: -40.90, lonMax: -40.02 };
+  // Coastline, north to south; the ocean lies to the east
+  const SHORE = [[-19.84,-40.16],[-19.90,-40.165],[-19.98,-40.172],[-20.04,-40.185],[-20.08,-40.19],[-20.13,-40.18],[-20.17,-40.19],[-20.21,-40.21],[-20.24,-40.235],[-20.26,-40.255],[-20.27,-40.275],[-20.285,-40.284],[-20.30,-40.286],[-20.312,-40.289],[-20.318,-40.292],[-20.325,-40.286],[-20.335,-40.279],[-20.35,-40.282],[-20.365,-40.288],[-20.38,-40.295],[-20.40,-40.305],[-20.43,-40.318],[-20.46,-40.33],[-20.49,-40.343],[-20.52,-40.356],[-20.55,-40.372],[-20.58,-40.395],[-20.61,-40.425],[-20.64,-40.458],[-20.655,-40.478],[-20.668,-40.492],[-20.68,-40.503],[-20.70,-40.515],[-20.72,-40.53],[-20.74,-40.545],[-20.77,-40.567],[-20.80,-40.60],[-20.83,-40.64],[-20.87,-40.68],[-20.92,-40.72],[-20.98,-40.76]];
+  const LAKE = SHORE.concat([[-20.98,-39.70],[-19.84,-39.70]]);   // the ocean
+  // Bay and channel around the island at the heart of the metro (drawn as water)
+  const CHANNELS = [
+    [[-20.318,-40.292],[-20.322,-40.305],[-20.323,-40.322],[-20.318,-40.338],[-20.305,-40.350],[-20.29,-40.352],[-20.275,-40.345],[-20.265,-40.33],[-20.262,-40.315],[-20.268,-40.298],[-20.276,-40.284]]
+  ];
   const HIGHWAYS = [
-    [[41.66,-87.62],[41.72,-87.625],[41.78,-87.63],[41.84,-87.635],[41.875,-87.64]],
-    [[41.875,-87.64],[41.89,-87.645],[41.92,-87.67],[41.95,-87.72],[41.97,-87.76],[41.98,-87.83],[41.985,-87.90]],
-    [[41.97,-87.74],[42.02,-87.75],[42.07,-87.77],[42.13,-87.80],[42.18,-87.84],[42.25,-87.87],[42.33,-87.90],[42.48,-87.94]],
-    [[41.985,-87.90],[42.00,-87.97],[42.03,-88.05],[42.06,-88.15],[42.07,-88.27],[42.10,-88.40],[42.14,-88.62]],
-    [[41.86,-87.635],[41.84,-87.68],[41.82,-87.74],[41.79,-87.80],[41.76,-87.87],[41.72,-87.95],[41.66,-88.05],[41.58,-88.13],[41.50,-88.18],[41.36,-88.26]],
-    [[41.875,-87.64],[41.875,-87.72],[41.875,-87.80],[41.88,-87.86],[41.90,-87.93],[41.95,-87.99],[42.03,-88.04],[42.10,-88.04],[42.20,-88.05]],
-    [[41.86,-87.94],[41.84,-88.00],[41.81,-88.10],[41.79,-88.20],[41.78,-88.30],[41.76,-88.45],[41.73,-88.62]],
-    [[41.60,-87.60],[41.65,-87.70],[41.72,-87.78],[41.78,-87.84],[41.85,-87.88],[41.92,-87.88],[41.98,-87.87],[42.06,-87.85],[42.14,-87.86],[42.20,-87.88],[42.25,-87.90]],
-    [[41.57,-88.06],[41.65,-88.04],[41.72,-88.03],[41.80,-88.03],[41.87,-88.02],[41.93,-88.02],[42.00,-88.03]],
-    [[41.50,-88.62],[41.52,-88.30],[41.53,-88.10],[41.56,-87.95],[41.57,-87.80],[41.57,-87.65],[41.58,-87.50],[41.58,-87.35],[41.60,-87.08]],
-    [[41.72,-87.63],[41.65,-87.67],[41.57,-87.72],[41.48,-87.75],[41.36,-87.78]],
-    [[41.72,-87.625],[41.66,-87.58],[41.60,-87.55],[41.58,-87.50]],
-    [[41.77,-87.57],[41.72,-87.535],[41.68,-87.48],[41.645,-87.40],[41.625,-87.30],[41.63,-87.08]],
-    [[41.58,-87.33],[41.50,-87.32],[41.36,-87.30]],
-    [[41.875,-87.64],[41.90,-87.638],[41.95,-87.645],[41.99,-87.66]]
+    [[-19.86,-40.42],[-19.92,-40.39],[-19.98,-40.37],[-20.06,-40.33],[-20.13,-40.30],[-20.19,-40.27],[-20.22,-40.265]],
+    [[-20.22,-40.265],[-20.235,-40.30],[-20.25,-40.34],[-20.28,-40.38],[-20.31,-40.41],[-20.35,-40.45],[-20.39,-40.48]],
+    [[-20.39,-40.48],[-20.45,-40.52],[-20.52,-40.55],[-20.60,-40.57],[-20.66,-40.59],[-20.73,-40.63],[-20.80,-40.69],[-20.88,-40.75],[-20.95,-40.80]],
+    [[-20.33,-40.37],[-20.35,-40.42],[-20.385,-40.48],[-20.40,-40.55],[-20.41,-40.63],[-20.40,-40.72],[-20.38,-40.90]],
+    [[-20.27,-40.28],[-20.24,-40.25],[-20.20,-40.222],[-20.15,-40.20],[-20.08,-40.205],[-20.00,-40.19],[-19.88,-40.18]],
+    [[-20.27,-40.28],[-20.29,-40.30],[-20.305,-40.32],[-20.318,-40.34],[-20.33,-40.37]],
+    [[-20.325,-40.29],[-20.36,-40.30],[-20.40,-40.315],[-20.45,-40.335],[-20.50,-40.355],[-20.55,-40.385],[-20.60,-40.42],[-20.64,-40.47],[-20.67,-40.51],[-20.72,-40.545],[-20.78,-40.59],[-20.84,-40.65],[-20.92,-40.73]],
+    [[-20.34,-40.30],[-20.345,-40.33],[-20.34,-40.36],[-20.33,-40.38]],
+    [[-20.312,-40.295],[-20.326,-40.288]],
+    [[-20.36,-40.31],[-20.37,-40.36],[-20.38,-40.42],[-20.385,-40.48]],
+    [[-20.13,-40.30],[-20.15,-40.24],[-20.17,-40.195]],
+    [[-20.66,-40.505],[-20.65,-40.55],[-20.64,-40.59]],
+    [[-20.06,-40.33],[-20.03,-40.45],[-20.00,-40.58],[-19.98,-40.75]]
   ];
   const RIVERS = [
-    [[42.50,-88.20],[42.36,-88.23],[42.24,-88.26],[42.10,-88.28],[42.00,-88.29],[41.90,-88.31],[41.80,-88.32],[41.72,-88.35],[41.64,-88.44],[41.58,-88.55]],
-    [[42.48,-87.92],[42.30,-87.93],[42.15,-87.89],[42.03,-87.88],[41.95,-87.85],[41.87,-87.83],[41.82,-87.83],[41.76,-87.90],[41.68,-88.00],[41.60,-88.06],[41.53,-88.09],[41.45,-88.15],[41.36,-88.23]],
-    [[41.888,-87.62],[41.886,-87.637],[41.86,-87.64],[41.84,-87.66],[41.82,-87.71],[41.80,-87.77],[41.77,-87.85]],
-    [[41.888,-87.637],[41.92,-87.66],[41.96,-87.69],[42.02,-87.72],[42.08,-87.76]],
-    [[41.73,-87.535],[41.68,-87.58],[41.66,-87.62],[41.65,-87.70]],
-    [[41.98,-88.15],[41.85,-88.15],[41.72,-88.16],[41.60,-88.19],[41.48,-88.22]]
+    [[-20.02,-40.62],[-20.05,-40.55],[-20.12,-40.48],[-20.18,-40.42],[-20.23,-40.38],[-20.262,-40.345]],
+    [[-20.36,-40.85],[-20.38,-40.70],[-20.40,-40.60],[-20.41,-40.50],[-20.42,-40.42],[-20.425,-40.36],[-20.432,-40.322]],
+    [[-20.31,-40.52],[-20.33,-40.46],[-20.34,-40.41],[-20.33,-40.36]],
+    [[-20.58,-40.70],[-20.62,-40.62],[-20.65,-40.55],[-20.665,-40.497]],
+    [[-20.70,-40.85],[-20.75,-40.75],[-20.78,-40.68],[-20.80,-40.605]],
+    [[-19.94,-40.45],[-19.98,-40.32],[-20.02,-40.24],[-20.04,-40.186]]
   ];
-  const CORE = [41.88, -87.72];
+  const CORE = [-20.31, -40.33];
+  const TOWNS = [[-20.30,-40.31,1],[-20.35,-40.30,1],[-20.20,-40.25,0.9],[-20.27,-40.40,0.9],[-20.39,-40.49,0.6],[-20.66,-40.50,0.8],[-20.15,-40.19,0.5],[-20.13,-40.30,0.6],[-20.43,-40.33,0.5],[-20.78,-40.60,0.4],[-20.06,-40.20,0.35],[-20.41,-40.62,0.3]];
 
   function inPoly(lat, lon, poly) {
     let inside = false;
@@ -80,21 +84,22 @@
     }
     return inside;
   }
-  const onLand = (lat, lon) => lat > EXT.latMin + 0.02 && lat < EXT.latMax - 0.02 && lon > EXT.lonMin + 0.02 && lon < EXT.lonMax - 0.02 && !inPoly(lat, lon, LAKE);
-  const COS = Math.cos(41.88 * Math.PI / 180);
+  const nearChannel = (lat, lon) => CHANNELS.some(c => c.some(p => Math.hypot(p[0] - lat, (p[1] - lon) * 0.94) < 0.008));
+  const onLand = (lat, lon) => lat > EXT.latMin + 0.02 && lat < EXT.latMax - 0.02 && lon > EXT.lonMin + 0.02 && lon < EXT.lonMax - 0.02 && !inPoly(lat, lon, LAKE) && !nearChannel(lat, lon);
+  const COS = Math.cos(20.4 * Math.PI / 180);
   const gdist = (a, b) => Math.hypot(a[0] - b[0], (a[1] - b[1]) * COS);
 
   // City lights: dense core, highway corridors, suburban centres
   const LIGHTS = [];
   {
     const hwPts = HIGHWAYS.flat();
-    const subs = []; for (let i = 0; i < 26; i++) subs.push([lerp(41.45, 42.40, rng()), lerp(-88.45, -87.62, rng())]);
+    const tw = TOWNS.flatMap(tn => Array(Math.round(tn[2] * 10)).fill(tn));
     let guard = 0;
-    while (LIGHTS.length < 3200 && guard++ < 40000) {
+    while (LIGHTS.length < 3200 && guard++ < 60000) {
       const r = rng(); let lat, lon;
-      if (r < 0.42) { lat = CORE[0] + gauss() * 0.11; lon = CORE[1] + gauss() * 0.13; }
-      else if (r < 0.72) { const p = pick(hwPts); lat = p[0] + gauss() * 0.018; lon = p[1] + gauss() * 0.024; }
-      else { const c = subs[(rng() * subs.length) | 0]; lat = c[0] + gauss() * 0.035; lon = c[1] + gauss() * 0.045; }
+      if (r < 0.55) { const c = tw[(rng() * tw.length) | 0]; const k = c[2]; lat = c[0] + gauss() * 0.035 * k; lon = c[1] + gauss() * 0.032 * k; }
+      else if (r < 0.85) { const p = pick(hwPts); lat = p[0] + gauss() * 0.008; lon = p[1] + gauss() * 0.009; }
+      else { lat = lerp(EXT.latMin, EXT.latMax, rng()); lon = lerp(EXT.lonMin, -40.2, rng()); if (rng() < 0.7) continue; }
       if (!onLand(lat, lon)) continue;
       LIGHTS.push({ lat, lon, a: 0.12 + rng() * 0.5, z: rng() < 0.08 ? 1.6 : 1, w: rng() < 0.25 });
     }
@@ -108,25 +113,27 @@
     const hwPts = HIGHWAYS.flat(); let guard = 0;
     while (byType[0].length < 50 && guard++ < 20000) {
       const p = pick(hwPts);
-      const lat = p[0] + gauss() * 0.05, lon = p[1] + gauss() * 0.06;
+      const lat = p[0] + gauss() * 0.025, lon = p[1] + gauss() * 0.03;
       const d = gdist([lat, lon], CORE);
-      if (d < 0.16 || d > 0.62 || !onLand(lat, lon)) continue;
-      if (byType[0].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.05)) continue;
+      if (d < 0.07 || d > 0.6 || !onLand(lat, lon)) continue;
+      if (byType[0].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.03)) continue;
       addNode(0, lat, lon);
     }
   }
-  // Hubs (2): intermodal yards
-  addNode(1, 41.47, -88.11);
-  addNode(1, 41.935, -87.925);
-  // Distribution centers (5)
-  [[42.21, -87.94], [42.01, -88.04], [41.795, -87.86], [41.665, -88.09], [41.575, -87.61]].forEach(p => addNode(2, p[0], p[1]));
+  // Hubs (2): port-side logistics zone and the northern industrial district
+  addNode(1, -20.335, -40.40);
+  addNode(1, -20.185, -40.285);
+  // Distribution centers (5), from the north of the metro down to the southern coast
+  [[-20.11, -40.30], [-20.36, -40.455], [-20.42, -40.36], [-20.405, -40.52], [-20.625, -40.535]].forEach(p => addNode(2, p[0], p[1]));
   // Points of sale (100): dense in the core, thinning into the suburbs
   {
     let guard = 0;
     while (byType[3].length < 100 && guard++ < 20000) {
-      const lat = 41.89 + gauss() * 0.14, lon = -87.74 + gauss() * 0.17;
-      if (!onLand(lat, lon) || gdist([lat, lon], CORE) > 0.5) continue;
-      if (byType[3].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.02)) continue;
+      const r = rng(), south = r < 0.25, west = r >= 0.25 && r < 0.38;
+      const lat = south ? -20.60 + gauss() * 0.05 : west ? -20.38 + gauss() * 0.035 : -20.30 + gauss() * 0.06;
+      const lon = south ? -40.46 + gauss() * 0.04 : west ? -40.50 + gauss() * 0.04 : -40.32 + gauss() * 0.05;
+      if (!onLand(lat, lon) || gdist([lat, lon], CORE) > 0.45) continue;
+      if (byType[3].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.0105)) continue;
       addNode(3, lat, lon);
     }
   }
@@ -136,7 +143,12 @@
   function addEdge(a, b, k) { const e = { a, b, kind: k, id: edges.length, len: 1, hi: 0 }; edges.push(e); return e; }
   byType[0].forEach(s => { const h = nearest(s, byType[1]); addEdge(s, h[0], 0); if (rng() < 0.3) addEdge(s, h[1], 0); });
   byType[2].forEach(d => { const h = nearest(d, byType[1]); addEdge(h[0], d, 1); addEdge(h[1], d, 1); });
-  byType[3].forEach(p => addEdge(nearest(p, byType[2])[0], p, 2));
+  {
+    // each point of sale goes to its nearest DC with room (at most 26 stores per DC)
+    const load = new Map(byType[2].map(d => [d, 0]));
+    const order = byType[3].slice().sort((p, q) => gdist([p.lat, p.lon], [nearest(p, byType[2])[0].lat, nearest(p, byType[2])[0].lon]) - gdist([q.lat, q.lon], [nearest(q, byType[2])[0].lat, nearest(q, byType[2])[0].lon]));
+    order.forEach(p => { const d = nearest(p, byType[2]).find(x => load.get(x) < 26); load.set(d, load.get(d) + 1); addEdge(d, p, 2); });
+  }
   const edgesByKind = [0, 1, 2].map(k => edges.filter(e => e.kind === k));
   nodes.forEach(n => { n.out = edges.filter(e => e.a === n); n.in = edges.filter(e => e.b === n); });
 
@@ -175,16 +187,16 @@
   const SPR_MAT = sprite('rgba(242,245,248,.95)', 'rgba(197,204,211,.28)');
 
   // ---------- camera / projection ----------
-  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, K = 1000, F = 1500, TILT = 0.9, ca = 1, sa = 0, LAT0 = 41.86, LON0 = -87.84, Z = 1;
+  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, K = 1000, F = 1500, TILT = 0.9, ca = 1, sa = 0, LAT0 = -20.42, LON0 = -40.42, Z = 1;
   function setCamera(t) {
-    const base = Math.max(W * 1.08, H * 0.95);
+    const base = Math.max(W * 1.08, H * 0.95) * 1.38;
     const intro = reduce ? 1 : easeOut(span(t, 0, 5));
     K = base * lerp(0.78, 1, intro) * (1 + 0.035 * Math.sin(t * 0.045));
     TILT = lerp(0.55, 0.92, reduce ? 1 : ease(span(t, 0, 5.5))) + 0.025 * Math.sin(t * 0.06);
     ca = Math.cos(TILT); sa = Math.sin(TILT);
     F = 1.15 * Math.max(W, H);
-    LAT0 = 41.86 + 0.018 * Math.sin(t * 0.05);
-    LON0 = -87.88 + (W < H ? 0.07 : 0) + 0.025 * Math.sin(t * 0.037);
+    LAT0 = -20.49 + 0.012 * Math.sin(t * 0.05);
+    LON0 = -40.41 + (W < H ? 0.03 : 0) + 0.015 * Math.sin(t * 0.037);
     cx = W * 0.5; cy = (H - dockH) * (W < H ? 0.55 : 0.52);
     Z = K / 1500;
   }
@@ -297,7 +309,7 @@
     inv:  { v: 33.8, target: 26.9, dip: 0, f: v => v.toFixed(1), good: -1, hist: [] },
     cts:  { v: 2.61, target: 2.29, dip: 0, f: v => '$' + v.toFixed(2), good: -1, hist: [] },
     co2:  { v: 0.92, target: 0.78, dip: 0, f: v => v.toFixed(2), good: -1, hist: [] },
-    dec:  { v: 2140 + ((Math.random() * 500) | 0), f: v => fmt(Math.round(v)), good: 1, hist: [] }
+    dec:  { v: 4700 + ((Math.random() * 900) | 0), f: v => fmt(Math.round(v)), good: 1, hist: [] }
   };
   function tickKpis() {
     ['fill', 'otif', 'inv', 'cts', 'co2'].forEach(k => {
@@ -347,63 +359,86 @@
   const hubEdge = d => edges.find(e => e.kind === 1 && e.b === d);
   const units = (a, b) => fmt(Math.round(rand(a, b)) * 10);
 
+  // Network facts used by the agents' messages (they match what is on the map)
+  const posOf = d => edges.filter(e => e.kind === 2 && e.a === d).map(e => e.b);
+  const supOf = h => edges.filter(e => e.kind === 0 && e.b === h).map(e => e.a);
+  const dcOf = p => edges.find(e => e.kind === 2 && e.b === p).a;
+  const posEdge = p => edges.find(e => e.kind === 2 && e.b === p);
+  const pct = (a, b) => Math.round(100 * a / b);
+
   const EVENTS = [
-    { w: 3, run(now) {   // replenishment hub -> DC
-      const dc = pick(byType[2]), e = hubEdge(dc);
+    { w: 3, run(now) {   // hub -> DC replenishment, sized to the stores the DC serves
+      const dc = pick(byType[2]), e = hubEdge(dc), n = posOf(dc).length;
       command(dc); spawnInfo(e, true); e.hi = 1; e.hiC = C.ionHi;
       burst(e, 5, 170, 450);
-      log('plan', `Replenishment released ${e.a.name} → ${dc.name}: ${units(40, 160)} units`);
+      const trucks = Math.max(2, Math.round(n / 6 + rand(0, 2)));
+      log('plan', `${dc.name} replenished from ${e.a.name}: ${trucks} truckloads, ${fmt(trucks * Math.round(rand(9, 13)) * 100)} units for ${n} PoS`);
     } },
-    { w: 2.6, run(now) { // demand spike at a PoS, lateral transfer between DCs
-      const p = pick(byType[3]), dA = edges.find(e => e.kind === 2 && e.b === p).a;
+    { w: 2.4, run(now) { // store delivery wave: one DC to all of its points of sale
+      const dc = pick(byType[2]), stores = posOf(dc);
+      command(dc);
+      stores.forEach((p, i) => setTimeout(() => spawnMat(posEdge(p)), i * 90));
+      const routes = Math.max(2, Math.round(stores.length / 5));
+      log('alloc', `${dc.name} store wave: ${stores.length} PoS on ${routes} routes, ${pct(stores.length, 100)}% of the network`);
+    } },
+    { w: 2.6, run(now) { // demand spike at a PoS, covered by the nearest other DC
+      const p = pick(byType[3]), dA = dcOf(p);
       const dB = nearest(dA, byType[2].filter(d => d !== dA))[0];
       setStatus(p, 1, 4, now); command(p);
-      spawnInfo(edges.find(e => e.kind === 2 && e.b === p), true);
+      spawnInfo(posEdge(p), true);
       const lat = { a: dB, b: dA, kind: 1, id: 900 + lateral.length, until: now + 5, hi: 0 };
       lateral.push(lat); burst(lat, 4, 200, 400);
       KP.fill.dip += 0.5;
-      log('alloc', `Demand spike at ${p.name} (+${Math.round(rand(22, 46))}%); ${units(6, 18)} units moved ${dB.name} → ${dA.name}`);
+      log('alloc', `Demand spike at ${p.name} (+${Math.round(rand(22, 46))}%); ${fmt(Math.round(rand(8, 24)) * 10)} units moved ${dB.name} → ${dA.name}`);
     } },
-    { w: 1.3, run(now) { // supplier lead-time risk -> re-source
+    { w: 1.3, run(now) { // supplier lead-time risk -> re-source within the same hub
       const s = pick(byType[0]), e0 = s.out[0];
-      const alt = byType[0].filter(o => o !== s && o.out.some(e => e.b === e0.b));
+      const alt = supOf(e0.b).filter(o => o !== s);
       const a = alt.length ? nearest(s, alt)[0] : pick(byType[0]);
       setStatus(s, 2, 8, now); command(s);
       s.out.forEach(e => { e.hi = 1; e.hiC = C.bad; });
       KP.otif.dip += 0.9;
-      log('risk', `Lead-time risk at ${s.name}; ${Math.round(rand(4, 8)) * 10}% re-sourced to ${a.name}`);
+      log('risk', `Lead-time risk at ${s.name} (+${Math.round(rand(3, 9))} days); ${Math.round(rand(4, 8)) * 10}% of its volume re-sourced to ${a.name}`);
       setTimeout(() => { const ae = a.out.find(e => e.b === e0.b) || a.out[0]; ae.hi = 1; ae.hiC = C.ok; burst(ae, 4); command(a); }, 1800);
     } },
-    { w: 1.6, run(now) { // PO split across two suppliers
+    { w: 1.2, run(now) { // weekly supplier scorecards across all 50 suppliers
+      const flagged = []; while (flagged.length < 3) { const s = pick(byType[0]); if (!flagged.includes(s)) flagged.push(s); }
+      flagged.forEach(s => { setStatus(s, 1, 5, now); s.out.forEach(e => { e.hi = 0.9; e.hiC = C.warn; }); });
+      command(flagged[0]);
+      log('pur', `Scorecards updated for ${byType[0].length} suppliers; ${flagged.map(s => s.name).join(', ')} flagged on OTIF`);
+    } },
+    { w: 1.6, run(now) { // PO split across two suppliers feeding the same hub
       const h = pick(byType[1]), ins = edges.filter(e => e.kind === 0 && e.b === h);
       if (ins.length < 2) return;
       const e1 = pick(ins); let e2 = pick(ins); if (e2 === e1) e2 = ins.find(e => e !== e1);
       [e1, e2].forEach(e => { e.hi = 1; e.hiC = C.ionHi; spawnInfo(e, true); burst(e, 3, 170, 600); });
       command(e1.a);
       const pc = Math.round(rand(5, 7)) * 10;
-      log('pur', `PO split across ${e1.a.name} and ${e2.a.name} (${pc}/${100 - pc})`);
+      log('pur', `PO split across ${e1.a.name} and ${e2.a.name} (${pc}/${100 - pc}) for ${h.name}`);
     } },
-    { w: 1, run(now) {   // hub capacity -> re-route via the other hub
-      const h = pick(byType[1]), other = byType[1].find(x => x !== h);
-      setStatus(h, 1, 6, now); command(h);
+    { w: 1.1, run(now) { // inbound balance between the two hubs
+      const [h1, h2] = byType[1], n1 = supOf(h1).length, n2 = supOf(h2).length;
+      const share = clamp(pct(n1, n1 + n2) + Math.round(rand(-4, 4)), 20, 80);
+      const busy = share >= 50 ? h1 : h2, other = busy === h1 ? h2 : h1;
+      setStatus(busy, 1, 5, now); command(busy);
       const outs = edges.filter(e => e.kind === 1 && e.a === other).slice(0, 2);
       outs.forEach(e => { e.hi = 1; e.hiC = C.ionHi; burst(e, 3, 180, 300); });
-      log('net', `${h.name} at ${Math.round(rand(89, 97))}% capacity; ${outs.length} lanes re-routed via ${other.name}`);
+      log('net', `Hub balance ${h1.name} ${share}% / ${h2.name} ${100 - share}% of inbound; ${outs.length} DC lanes shifted to ${other.name}`);
     } },
-    { w: 0.8, run() {    // forecast refresh: demand signals from every PoS
-      byType[3].forEach(p => setTimeout(() => spawnInfo(edges.find(e => e.kind === 2 && e.b === p), true), rand(0, 900)));
+    { w: 0.8, run() {    // forecast refresh: demand signals from all 100 PoS, then the 5 DCs
+      byType[3].forEach(p => setTimeout(() => spawnInfo(posEdge(p), true), rand(0, 900)));
       setTimeout(() => byType[2].forEach(d => spawnInfo(hubEdge(d), true)), 1000);
-      log('plan', `Forecast refreshed for 100 PoS; error ${rand(6.5, 9.5).toFixed(1)}%`);
+      log('plan', `Forecast refreshed: ${byType[3].length} PoS → ${byType[2].length} DCs → ${byType[1].length} hubs; error ${rand(6.5, 9.5).toFixed(1)}%`);
     } },
     { w: 1, run(now) {   // OTIF anomaly on a hub -> DC lane
-      const e = pick(edgesByKind[1]); e.hi = 1; e.hiC = C.warn; command(e.b);
+      const e = pick(edgesByKind[1].filter(x => hubEdge(x.b) === x)); e.hi = 1; e.hiC = C.warn; command(e.b);
       KP.otif.dip += 0.4;
-      log('perf', `OTIF anomaly ${e.a.name} → ${e.b.name}; root cause: carrier delay`);
+      log('perf', `OTIF anomaly ${e.a.name} → ${e.b.name} affecting ${posOf(e.b).length} PoS; root cause: carrier delay`);
     } },
-    { w: 0.6, run() {    // safety stock re-positioning
+    { w: 0.6, run() {    // safety stock re-positioning from the stores back to the DCs
       edgesByKind[1].forEach(e => { e.hi = 0.8; e.hiC = C.ionHi; });
       KP.inv.v -= 0.4;
-      log('plan', `Safety stock re-positioned upstream; inventory −${rand(3, 7).toFixed(1)}%`);
+      log('plan', `Safety stock re-positioned from ${byType[3].length} PoS to ${byType[2].length} DCs; inventory −${rand(3, 7).toFixed(1)}%`);
     } }
   ];
   const W_SUM = EVENTS.reduce((a, e) => a + e.w, 0);
@@ -424,12 +459,12 @@
     ctx.save();
     ctx.globalAlpha = mapA;
     ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(94,166,255,0.07)';
-    for (let lat = 41.4; lat <= 42.5; lat += 0.1) { path([[lat, EXT.lonMin], [lat, EXT.lonMax]]); ctx.stroke(); }
-    for (let lon = -88.6; lon <= -87.1; lon += 0.1) { path([[EXT.latMin, lon], [EXT.latMax, lon]]); ctx.stroke(); }
+    for (let lat = -20.95; lat <= -19.85; lat += 0.05) { path([[lat, EXT.lonMin], [lat, -39.9]]); ctx.stroke(); }
+    for (let lon = -40.9; lon <= -39.9; lon += 0.05) { path([[EXT.latMin, lon], [EXT.latMax, lon]]); ctx.stroke(); }
 
-    // --- lake ---
+    // --- ocean ---
     path(LAKE); ctx.closePath();
-    const [lx1, ly1] = P(41.9, -87.6), [lx2, ly2] = P(41.9, -86.9);
+    const [lx1, ly1] = P(-20.4, -40.32), [lx2, ly2] = P(-20.4, -39.9);
     const lg = ctx.createLinearGradient(lx1, ly1, lx2, ly2);
     lg.addColorStop(0, 'rgba(10,40,90,0.55)'); lg.addColorStop(1, 'rgba(3,12,30,0.85)');
     ctx.fillStyle = lg; ctx.fill();
@@ -439,10 +474,16 @@
     ctx.strokeStyle = 'rgba(140,195,255,0.75)'; ctx.lineWidth = 1.4; ctx.stroke();
     // lake depth contours
     ctx.setLineDash([2, 6]); ctx.lineWidth = 1;
-    [0.04, 0.09, 0.16].forEach((off, i) => {
+    [0.025, 0.06, 0.11].forEach((off, i) => {
       path(SHORE.map(p => [p[0], p[1] + off])); ctx.strokeStyle = `rgba(94,166,255,${0.12 - i * 0.03})`; ctx.stroke();
     });
     ctx.setLineDash([]);
+    // bay and channel
+    CHANNELS.forEach(c => {
+      path(c); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(120,180,255,0.28)'; ctx.lineWidth = Math.max(2.5, 0.0085 * K * ca); ctx.stroke();
+      ctx.strokeStyle = 'rgba(7,28,62,1)'; ctx.lineWidth = Math.max(1.5, 0.0065 * K * ca); ctx.stroke();
+    });
 
     // --- rivers ---
     ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(80,150,230,0.32)';
@@ -607,7 +648,7 @@
 
     // --- agent events and KPIs ---
     if (live && !reduce) {
-      if (!booted) { booted = true; log('net', `Twin synced: ${nodes.length} nodes, 4 orchestration agents online`); }
+      if (!booted) { booted = true; log('net', `Twin synced: ${byType[0].length} suppliers, ${byType[1].length} hubs, ${byType[2].length} DCs, ${byType[3].length} PoS; 4 orchestration agents online`); }
       if (t >= nextEvent) { runEvent(t); nextEvent = t + rand(2.4, 4.0); }
       if (t >= nextKpi) { tickKpis(); nextKpi = t + 1; }
     }
