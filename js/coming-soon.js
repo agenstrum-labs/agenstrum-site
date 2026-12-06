@@ -1,8 +1,8 @@
 // AGENSTRUM Labs — coming-soon placeholder.
 //
-// A live 3D digital twin of a metropolitan supply chain drawn on a tilted,
-// unlabeled map (coastline, bay, highways, rivers, city lights; geography
-// loosely modelled on a coastal metro area and its southern coast). The AGENSTRUM emblem splits into its four
+// A live 3D digital twin of a regional supply chain drawn on a tilted,
+// unlabeled map (coastline, state borders, highways, rivers, city lights;
+// geography approximates Brazil's Southeast region). The AGENSTRUM emblem splits into its four
 // orchestration agents, one per echelon (suppliers, hubs, DCs, points of sale),
 // which deploy the network: 50 suppliers, 2 hubs, 5 DCs and 250 points of sale.
 // Material moves on the ground; information arcs through the air, upstream.
@@ -42,45 +42,60 @@
   function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
 
   // ---------- geography (lat, lon); approximate, unlabeled ----------
-  const EXT = { latMin: -21.22, latMax: -19.86, lonMin: -41.30, lonMax: -40.02 };
-  // Coastline, north to south; the ocean lies to the east
-  const SHORE = [[-19.84,-40.16],[-19.90,-40.165],[-19.98,-40.172],[-20.04,-40.185],[-20.08,-40.19],[-20.13,-40.18],[-20.17,-40.19],[-20.21,-40.21],[-20.24,-40.235],[-20.26,-40.255],[-20.27,-40.275],[-20.285,-40.284],[-20.30,-40.286],[-20.312,-40.289],[-20.318,-40.292],[-20.325,-40.286],[-20.335,-40.279],[-20.35,-40.282],[-20.365,-40.288],[-20.38,-40.295],[-20.40,-40.305],[-20.43,-40.318],[-20.46,-40.33],[-20.49,-40.343],[-20.52,-40.356],[-20.55,-40.372],[-20.58,-40.395],[-20.61,-40.425],[-20.64,-40.458],[-20.655,-40.478],[-20.668,-40.492],[-20.68,-40.503],[-20.70,-40.515],[-20.72,-40.53],[-20.74,-40.545],[-20.77,-40.567],[-20.80,-40.60],[-20.83,-40.64],[-20.87,-40.68],[-20.92,-40.72],[-20.97,-40.76],[-21.02,-40.81],[-21.06,-40.84],[-21.11,-40.88],[-21.17,-40.92],[-21.25,-40.96],[-21.32,-41.00]];
-  const LAKE = SHORE.concat([[-21.32,-39.70],[-19.84,-39.70]]);   // the ocean
-  // Bay and channel around the island at the heart of the metro (drawn as water)
-  const CHANNELS = [
-    [[-20.318,-40.292],[-20.322,-40.305],[-20.323,-40.322],[-20.318,-40.338],[-20.305,-40.350],[-20.29,-40.352],[-20.275,-40.345],[-20.265,-40.33],[-20.262,-40.315],[-20.268,-40.298],[-20.276,-40.284]]
+  // Brazil's Southeast region (four states) with its coast, state borders,
+  // main highways, rivers and city lights. No place names are drawn.
+  const EXT = { latMin: -27.6, latMax: -12.8, lonMin: -55.0, lonMax: -36.5 };
+  // Coastline, north-east to south-west; the ocean lies to the south-east
+  const SHORE = [[-16.40,-38.98],[-16.90,-39.12],[-17.50,-39.18],[-17.90,-39.36],[-18.10,-39.55],[-18.35,-39.67],[-18.70,-39.73],[-19.20,-39.70],[-19.65,-39.80],[-19.90,-40.07],[-20.10,-40.18],[-20.32,-40.29],[-20.55,-40.38],[-20.67,-40.50],[-20.82,-40.64],[-21.04,-40.83],[-21.30,-40.97],[-21.62,-41.02],[-21.85,-41.00],[-22.04,-41.05],[-22.20,-41.45],[-22.38,-41.78],[-22.55,-41.95],[-22.75,-41.88],[-22.88,-42.02],[-22.97,-42.03],[-22.93,-42.50],[-22.96,-42.82],[-22.93,-43.08],[-22.82,-43.04],[-22.68,-43.07],[-22.70,-43.22],[-22.82,-43.25],[-22.92,-43.17],[-22.99,-43.19],[-23.01,-43.37],[-23.05,-43.55],[-23.00,-43.75],[-22.95,-43.95],[-23.00,-44.10],[-23.02,-44.32],[-23.22,-44.71],[-23.36,-44.85],[-23.44,-45.07],[-23.62,-45.41],[-23.80,-45.40],[-23.82,-45.75],[-23.85,-46.14],[-23.98,-46.30],[-24.02,-46.42],[-24.32,-46.99],[-24.71,-47.55],[-25.02,-47.93],[-25.30,-48.10],[-25.55,-48.35],[-25.95,-48.60],[-26.50,-48.62],[-27.00,-48.55],[-27.60,-48.50]];
+  const OCEAN = SHORE.concat([[-28.5,-48.5],[-28.5,-35.5],[-16.4,-35.5]]);
+  // The region's outline: the coast, then the inland borders anticlockwise from the south-west
+  const INLAND = [[-25.25,-48.20],[-24.95,-48.55],[-24.65,-48.90],[-24.30,-49.25],[-23.95,-49.45],[-23.55,-49.65],[-23.15,-50.00],[-22.95,-50.55],[-22.85,-51.20],[-22.65,-52.15],[-22.55,-52.85],[-22.65,-53.05],[-22.20,-52.75],[-21.70,-52.20],[-21.20,-51.90],[-20.70,-51.60],[-20.20,-51.10],[-20.08,-51.00],[-19.85,-50.95],[-19.50,-50.75],[-19.00,-50.50],[-18.60,-49.80],[-18.40,-49.20],[-18.35,-48.40],[-18.20,-47.70],[-17.60,-47.30],[-17.00,-47.40],[-16.30,-47.40],[-15.80,-47.30],[-15.30,-46.50],[-14.90,-46.10],[-14.45,-45.60],[-14.25,-44.50],[-14.60,-43.80],[-14.90,-42.90],[-15.20,-42.20],[-15.60,-41.40],[-15.90,-40.60],[-16.05,-39.95],[-16.80,-40.10],[-17.40,-40.25],[-17.90,-40.30],[-18.10,-39.95]];
+  const REGION = SHORE.slice(SHORE.findIndex(p => p[0] === -18.35), SHORE.findIndex(p => p[0] === -25.30) + 1).concat(INLAND);
+  // Borders between the four states (drawn dashed)
+  const BORDERS = [
+    [[-17.90,-40.30],[-18.50,-40.95],[-19.20,-41.15],[-19.50,-41.05],[-19.90,-41.30],[-20.30,-41.75],[-20.60,-41.85],[-20.85,-41.88]],
+    [[-20.85,-41.88],[-21.10,-41.50],[-21.25,-41.10],[-21.30,-40.97]],
+    [[-20.85,-41.88],[-21.40,-42.20],[-21.70,-42.50],[-21.90,-42.90],[-22.00,-43.20],[-22.10,-43.60],[-22.30,-44.00],[-22.40,-44.60]],
+    [[-22.40,-44.60],[-22.65,-44.75],[-22.90,-44.75],[-23.25,-44.75],[-23.36,-44.85]],
+    [[-22.40,-44.60],[-22.60,-45.20],[-22.80,-45.70],[-22.90,-46.10],[-22.75,-46.45],[-22.30,-46.60],[-21.90,-46.70],[-21.50,-46.90],[-21.00,-46.95],[-20.50,-47.30],[-20.10,-47.60],[-20.05,-48.30],[-20.15,-48.90],[-19.95,-49.60],[-20.00,-50.30],[-20.08,-51.00]]
   ];
   const HIGHWAYS = [
-    [[-19.86,-40.42],[-19.92,-40.39],[-19.98,-40.37],[-20.06,-40.33],[-20.13,-40.30],[-20.19,-40.27],[-20.22,-40.265]],
-    [[-20.22,-40.265],[-20.235,-40.30],[-20.25,-40.34],[-20.28,-40.38],[-20.31,-40.41],[-20.35,-40.45],[-20.39,-40.48]],
-    [[-20.39,-40.48],[-20.45,-40.52],[-20.52,-40.55],[-20.60,-40.57],[-20.66,-40.59],[-20.73,-40.63],[-20.80,-40.69],[-20.88,-40.75],[-20.95,-40.80],[-21.03,-40.90],[-21.12,-41.00],[-21.22,-41.08]],
-    [[-20.33,-40.37],[-20.35,-40.42],[-20.385,-40.48],[-20.40,-40.55],[-20.41,-40.63],[-20.40,-40.72],[-20.38,-40.90],[-20.37,-41.05],[-20.33,-41.30]],
-    [[-20.27,-40.28],[-20.24,-40.25],[-20.20,-40.222],[-20.15,-40.20],[-20.08,-40.205],[-20.00,-40.19],[-19.88,-40.18]],
-    [[-20.27,-40.28],[-20.29,-40.30],[-20.305,-40.32],[-20.318,-40.34],[-20.33,-40.37]],
-    [[-20.325,-40.29],[-20.36,-40.30],[-20.40,-40.315],[-20.45,-40.335],[-20.50,-40.355],[-20.55,-40.385],[-20.60,-40.42],[-20.64,-40.47],[-20.67,-40.51],[-20.72,-40.545],[-20.78,-40.59],[-20.84,-40.65],[-20.92,-40.73],[-20.98,-40.78],[-21.05,-40.835],[-21.12,-40.89]],
-    [[-20.34,-40.30],[-20.345,-40.33],[-20.34,-40.36],[-20.33,-40.38]],
-    [[-20.312,-40.295],[-20.326,-40.288]],
-    [[-20.36,-40.31],[-20.37,-40.36],[-20.38,-40.42],[-20.385,-40.48]],
-    [[-20.13,-40.30],[-20.15,-40.24],[-20.17,-40.195]],
-    [[-20.66,-40.505],[-20.65,-40.55],[-20.64,-40.59]],
-    [[-20.06,-40.33],[-20.03,-40.45],[-20.00,-40.58],[-19.98,-40.75]],
-    [[-20.41,-40.66],[-20.50,-40.68],[-20.60,-40.72],[-20.66,-40.75],[-20.75,-40.72],[-20.80,-40.66]],
-    [[-20.66,-40.75],[-20.70,-40.88],[-20.78,-41.00],[-20.85,-41.12]],
-    [[-20.85,-40.74],[-20.90,-40.82],[-20.95,-40.92],[-21.02,-40.90]],
-    [[-20.37,-41.05],[-20.48,-41.02],[-20.60,-41.00],[-20.75,-41.05],[-20.85,-41.12],[-20.95,-41.18]]
+    [[-23.55,-46.63],[-23.19,-45.88],[-23.03,-45.55],[-22.66,-45.00],[-22.47,-44.45],[-22.52,-44.10],[-22.80,-43.35]],                       // SP - Rio
+    [[-23.55,-46.63],[-23.72,-46.85],[-24.20,-47.60],[-24.50,-48.10],[-24.90,-48.50],[-25.40,-49.20]],                                       // SP - south
+    [[-23.45,-46.55],[-23.00,-46.55],[-22.60,-46.40],[-22.23,-45.94],[-21.69,-45.25],[-21.24,-45.00],[-20.69,-44.83],[-19.97,-44.20],[-19.92,-43.95]], // SP - BH
+    [[-22.80,-43.30],[-22.51,-43.18],[-22.12,-43.21],[-21.76,-43.35],[-21.24,-43.77],[-20.67,-43.79],[-19.92,-43.95],[-19.47,-44.25],[-18.20,-45.25],[-17.22,-46.87],[-16.00,-47.60]], // Rio - BH - north-west
+    [[-22.80,-43.30],[-22.41,-42.97],[-21.89,-42.70],[-21.13,-42.37],[-19.79,-42.14],[-18.85,-41.95],[-17.86,-41.51],[-16.60,-41.00],[-15.90,-40.80]], // Rio - north-east
+    [[-22.88,-43.10],[-22.71,-42.62],[-22.10,-41.85],[-21.75,-41.32],[-20.85,-41.11],[-20.60,-40.60],[-20.30,-40.35],[-19.39,-40.07],[-18.72,-39.86],[-17.90,-39.80]], // coastal north
+    [[-22.90,-43.60],[-23.00,-44.30],[-23.22,-44.71],[-23.43,-45.08],[-23.62,-45.41],[-23.85,-46.14],[-23.96,-46.33]],                     // coastal south
+    [[-23.60,-46.60],[-23.96,-46.33]],
+    [[-23.50,-46.75],[-23.19,-46.88],[-22.90,-47.06],[-22.56,-47.40],[-21.99,-47.43],[-21.18,-47.81],[-20.04,-47.75],[-19.75,-47.93],[-18.92,-48.28],[-18.00,-48.60]], // SP - interior - north
+    [[-22.56,-47.40],[-22.01,-47.89],[-21.79,-48.18],[-20.82,-49.38],[-20.10,-50.00]],
+    [[-23.55,-46.70],[-23.50,-47.45],[-22.89,-48.44],[-22.32,-49.06],[-21.67,-49.74],[-21.21,-50.43],[-20.90,-51.38],[-20.70,-51.90]],     // SP - west
+    [[-23.50,-47.45],[-22.98,-49.87],[-22.66,-50.41],[-22.12,-51.39],[-21.90,-52.10]],
+    [[-20.30,-40.35],[-20.25,-41.00],[-20.26,-42.03],[-20.40,-42.90],[-19.92,-43.95],[-19.60,-45.00],[-19.59,-46.94],[-19.75,-47.93]],     // Vitória - BH - west
+    [[-19.92,-43.95],[-19.47,-42.54],[-18.85,-41.95]],
+    [[-19.92,-43.95],[-18.76,-44.43],[-16.73,-43.86],[-15.40,-43.50]],
+    [[-16.73,-43.86],[-17.35,-44.94],[-18.58,-46.52],[-18.92,-48.28]],
+    [[-19.92,-43.95],[-20.14,-44.89],[-20.72,-46.61],[-21.18,-47.81]],
+    [[-20.82,-49.38],[-19.90,-49.45],[-18.90,-49.40]]
   ];
   const RIVERS = [
-    [[-20.02,-40.62],[-20.05,-40.55],[-20.12,-40.48],[-20.18,-40.42],[-20.23,-40.38],[-20.262,-40.345]],
-    [[-20.36,-40.85],[-20.38,-40.70],[-20.40,-40.60],[-20.41,-40.50],[-20.42,-40.42],[-20.425,-40.36],[-20.432,-40.322]],
-    [[-20.31,-40.52],[-20.33,-40.46],[-20.34,-40.41],[-20.33,-40.36]],
-    [[-20.58,-40.70],[-20.62,-40.62],[-20.65,-40.55],[-20.665,-40.497]],
-    [[-20.70,-40.85],[-20.75,-40.75],[-20.78,-40.68],[-20.80,-40.605]],
-    [[-19.94,-40.45],[-19.98,-40.32],[-20.02,-40.24],[-20.04,-40.186]],
-    [[-20.55,-41.10],[-20.70,-41.00],[-20.85,-40.95],[-20.98,-40.88],[-21.04,-40.84]],
-    [[-20.62,-40.92],[-20.70,-40.85],[-20.80,-40.80],[-20.85,-40.74]]
+    [[-23.50,-46.40],[-23.50,-46.90],[-23.20,-47.40],[-22.70,-48.00],[-22.50,-48.60],[-22.00,-49.30],[-21.50,-50.00],[-21.00,-50.60],[-20.65,-51.30],[-20.75,-51.65]],
+    [[-22.10,-44.60],[-21.30,-45.20],[-20.80,-46.00],[-20.30,-47.00],[-20.10,-47.60],[-20.05,-48.50],[-20.00,-49.50],[-20.08,-51.00]],
+    [[-20.30,-46.30],[-19.40,-45.60],[-18.30,-45.20],[-17.35,-44.94],[-16.40,-44.70],[-15.50,-44.30],[-14.60,-43.90],[-13.80,-43.50]],
+    [[-20.40,-43.00],[-19.50,-42.50],[-18.85,-41.95],[-19.30,-41.00],[-19.40,-40.10],[-19.65,-39.82]],
+    [[-23.20,-45.90],[-22.66,-45.00],[-22.47,-44.45],[-22.52,-44.10],[-22.12,-43.20],[-21.88,-42.70],[-21.75,-41.32],[-21.62,-41.03]],
+    [[-18.00,-43.50],[-16.80,-42.00],[-16.40,-41.00],[-15.90,-39.90]],
+    [[-20.08,-51.00],[-20.70,-51.60],[-21.70,-52.20],[-22.65,-53.05],[-23.50,-54.10]],
+    [[-20.08,-51.00],[-19.50,-50.75],[-18.60,-49.80],[-18.40,-49.20]]
   ];
-  const CORE = [-20.31, -40.33];
-  const TOWNS = [[-20.30,-40.31,1],[-20.35,-40.30,1],[-20.20,-40.25,0.9],[-20.27,-40.40,0.9],[-20.39,-40.49,0.6],[-20.66,-40.50,0.8],[-20.15,-40.19,0.5],[-20.13,-40.30,0.6],[-20.43,-40.33,0.5],[-20.78,-40.60,0.45],[-20.06,-40.20,0.35],[-20.41,-40.62,0.4],[-20.36,-40.66,0.45],[-20.64,-40.75,0.35],[-20.84,-40.73,0.45],[-21.04,-40.83,0.55],[-20.85,-41.11,0.6],[-20.60,-41.00,0.3]];
+  // Metro areas and towns: [lat, lon, weight]
+  const METROS = [[-23.55,-46.63,3.0],[-22.88,-43.35,2.0],[-19.92,-43.95,1.5],[-22.90,-47.06,1.0],[-20.30,-40.35,0.8],[-23.96,-46.36,0.5],[-23.19,-45.88,0.6],[-23.50,-47.45,0.5],
+                  [-21.18,-47.81,0.6],[-20.82,-49.38,0.4],[-22.32,-49.06,0.35],[-22.12,-51.39,0.3],[-21.21,-50.43,0.25],[-22.21,-49.95,0.25],[-22.72,-47.65,0.35],[-20.54,-47.40,0.25],
+                  [-18.92,-48.28,0.5],[-19.75,-47.93,0.3],[-21.76,-43.35,0.45],[-16.73,-43.86,0.35],[-18.85,-41.95,0.3],[-19.47,-42.54,0.3],[-20.14,-44.89,0.25],[-21.79,-46.56,0.2],
+                  [-22.23,-45.94,0.25],[-21.55,-45.43,0.25],[-22.52,-44.10,0.35],[-22.51,-43.18,0.25],[-21.75,-41.32,0.35],[-22.37,-41.79,0.25],[-22.88,-42.02,0.2],[-20.85,-41.11,0.2],
+                  [-19.39,-40.07,0.2],[-17.86,-41.51,0.15],[-18.58,-46.52,0.15],[-22.01,-47.89,0.25],[-21.79,-48.18,0.2]];
+  const CORE = [-22.3, -45.6];
 
   function inPoly(lat, lon, poly) {
     let inside = false;
@@ -90,23 +105,26 @@
     }
     return inside;
   }
-  const nearChannel = (lat, lon) => CHANNELS.some(c => c.some(p => Math.hypot(p[0] - lat, (p[1] - lon) * 0.94) < 0.008));
-  const onLand = (lat, lon) => lat > EXT.latMin + 0.02 && lat < EXT.latMax - 0.02 && lon > EXT.lonMin + 0.02 && lon < EXT.lonMax - 0.02 && !inPoly(lat, lon, LAKE) && !nearChannel(lat, lon);
-  const COS = Math.cos(20.4 * Math.PI / 180);
+  const onLand = (lat, lon) => lat > EXT.latMin && lat < EXT.latMax && lon > EXT.lonMin && lon < EXT.lonMax && !inPoly(lat, lon, OCEAN);
+  const inRegion = (lat, lon) => inPoly(lat, lon, REGION) && onLand(lat, lon);
+  const COS = Math.cos(21 * Math.PI / 180);
   const gdist = (a, b) => Math.hypot(a[0] - b[0], (a[1] - b[1]) * COS);
+  const REG = { latMin: -25.3, latMax: -14.25, lonMin: -53.05, lonMax: -39.67 };
+  const randRegion = () => { for (let g = 0; g < 400; g++) { const lat = lerp(REG.latMin, REG.latMax, rng()), lon = lerp(REG.lonMin, REG.lonMax, rng()); if (inRegion(lat, lon)) return [lat, lon]; } return CORE; };
+  const hwPts = HIGHWAYS.flatMap(hw => hw.slice(1).flatMap((p, i) => [0, 0.25, 0.5, 0.75].map(f => [lerp(hw[i][0], p[0], f), lerp(hw[i][1], p[1], f)])));
+  const metroBag = METROS.flatMap(m => Array(Math.round(m[2] * 10)).fill(m));
+  const nearMetro = () => { const m = metroBag[(rng() * metroBag.length) | 0], sg = 0.05 + 0.08 * m[2]; return [m[0] + gauss() * sg, m[1] + gauss() * sg * 1.07, m]; };
 
-  // City lights: dense core, highway corridors, suburban centres
+  // City lights: metro areas, highway corridors, scattered towns
   const LIGHTS = [];
   {
-    const hwPts = HIGHWAYS.flat();
-    const tw = TOWNS.flatMap(tn => Array(Math.round(tn[2] * 10)).fill(tn));
     let guard = 0;
-    while (LIGHTS.length < 3800 && guard++ < 80000) {
+    while (LIGHTS.length < 4600 && guard++ < 120000) {
       const r = rng(); let lat, lon;
-      if (r < 0.55) { const c = tw[(rng() * tw.length) | 0]; const k = c[2]; lat = c[0] + gauss() * 0.035 * k; lon = c[1] + gauss() * 0.032 * k; }
-      else if (r < 0.85) { const p = pick(hwPts); lat = p[0] + gauss() * 0.008; lon = p[1] + gauss() * 0.009; }
-      else { lat = lerp(EXT.latMin, EXT.latMax, rng()); lon = lerp(EXT.lonMin, -40.2, rng()); if (rng() < 0.6) continue; }
-      if (!onLand(lat, lon)) continue;
+      if (r < 0.6) [lat, lon] = nearMetro();
+      else if (r < 0.86) { const p = hwPts[(rng() * hwPts.length) | 0]; lat = p[0] + gauss() * 0.05; lon = p[1] + gauss() * 0.05; }
+      else [lat, lon] = randRegion();
+      if (!inRegion(lat, lon)) continue;
       LIGHTS.push({ lat, lon, a: 0.12 + rng() * 0.5, z: rng() < 0.08 ? 1.6 : 1, w: rng() < 0.25 });
     }
   }
@@ -114,41 +132,33 @@
   // ---------- network ----------
   const nodes = [], byType = [[], [], [], []], edges = [];
   function addNode(type, lat, lon) { const n = { type, lat, lon, idx: byType[type].length, appear: 0, hot: 0, x: 0, y: 0, s: 1, vis: false }; nodes.push(n); byType[type].push(n); return n; }
-  // Spread across the whole region (land only)
-  const REG = { latMin: -21.12, latMax: -19.97, lonMin: -41.20, lonMax: -40.17 };
-  const randLand = () => { for (let g = 0; g < 400; g++) { const lat = lerp(REG.latMin, REG.latMax, rng()), lon = lerp(REG.lonMin, REG.lonMax, rng()); if (onLand(lat, lon)) return [lat, lon]; } return CORE; };
-  const hwPts = HIGHWAYS.flat();
-  // Suppliers (50): evenly spaced across the region, half of them along the highways
+  // Suppliers (50): spread across the four states; half near the metros and highways
   {
     let guard = 0;
     while (byType[0].length < 50 && guard++ < 40000) {
-      let lat, lon;
-      if (rng() < 0.5) { const p = hwPts[(rng() * hwPts.length) | 0]; lat = p[0] + gauss() * 0.03; lon = p[1] + gauss() * 0.035; }
-      else [lat, lon] = randLand();
-      if (!onLand(lat, lon) || lat < REG.latMin || lat > REG.latMax || lon < REG.lonMin || lon > REG.lonMax) continue;
-      if (byType[0].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.075)) continue;
+      let lat, lon; const r = rng();
+      if (r < 0.3) { const p = hwPts[(rng() * hwPts.length) | 0]; lat = p[0] + gauss() * 0.25; lon = p[1] + gauss() * 0.25; }
+      else if (r < 0.5) [lat, lon] = nearMetro();
+      else [lat, lon] = randRegion();
+      if (!inRegion(lat, lon)) continue;
+      if (byType[0].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.62)) continue;
       addNode(0, lat, lon);
     }
   }
-  // Hubs (2): northern port and industrial district; southern logistics park on the main highway
-  addNode(1, -20.18, -40.29);
-  addNode(1, -20.74, -40.67);
-  // Distribution centers (5), from the north of the region to the far south
-  [[-20.04, -40.31], [-20.36, -40.45], [-20.42, -40.82], [-20.66, -40.55], [-20.98, -40.86]].forEach(p => addNode(2, p[0], p[1]));
-  // Points of sale (250): metro, coastal and inland towns, and along the highways
+  // Hubs (2): the logistics clusters of the São Paulo interior and of the Rio–Minas corridor
+  addNode(1, -22.98, -47.13);
+  addNode(1, -21.76, -43.35);
+  // Distribution centers (5): one per main market
+  [[-21.18, -47.81], [-23.45, -46.50], [-22.75, -43.31], [-19.97, -44.20], [-20.13, -40.31]].forEach(p => addNode(2, p[0], p[1]));
+  // Points of sale (250): the metro areas and towns, and along the highways
   {
-    const TW = [[-20.30,-40.31,1],[-20.35,-40.30,1],[-20.20,-40.25,0.8],[-20.27,-40.40,0.8],[-20.39,-40.49,0.5],[-20.66,-40.50,0.8],[-20.15,-40.19,0.4],
-                [-20.06,-40.20,0.4],[-20.00,-40.31,0.4],[-20.36,-40.66,0.5],[-20.41,-40.69,0.4],[-20.64,-40.75,0.4],[-20.80,-40.65,0.5],
-                [-20.84,-40.73,0.5],[-21.04,-40.83,0.6],[-20.85,-41.11,0.6],[-20.60,-41.00,0.35],[-20.50,-40.95,0.3],[-20.72,-40.95,0.3]];
-    const tw = TW.flatMap(t => Array(Math.round(t[2] * 10)).fill(t));
     let guard = 0;
-    while (byType[3].length < 250 && guard++ < 80000) {
+    while (byType[3].length < 250 && guard++ < 120000) {
       const r = rng(); let lat, lon;
-      if (r < 0.3) { lat = -20.31 + gauss() * 0.055; lon = -40.33 + gauss() * 0.05; }
-      else if (r < 0.8) { const t = tw[(rng() * tw.length) | 0]; lat = t[0] + gauss() * 0.028; lon = t[1] + gauss() * 0.028; }
-      else { const p = hwPts[(rng() * hwPts.length) | 0]; lat = p[0] + gauss() * 0.012; lon = p[1] + gauss() * 0.012; }
-      if (!onLand(lat, lon) || lat < REG.latMin || lat > REG.latMax || lon < REG.lonMin || lon > REG.lonMax) continue;
-      if (byType[3].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.0085)) continue;
+      if (r < 0.8) [lat, lon] = nearMetro();
+      else { const p = hwPts[(rng() * hwPts.length) | 0]; lat = p[0] + gauss() * 0.08; lon = p[1] + gauss() * 0.08; }
+      if (!inRegion(lat, lon)) continue;
+      if (byType[3].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.055)) continue;
       addNode(3, lat, lon);
     }
   }
@@ -159,10 +169,11 @@
   byType[0].forEach(s => { const h = nearest(s, byType[1]); addEdge(s, h[0], 0); if (rng() < 0.3) addEdge(s, h[1], 0); });
   byType[2].forEach(d => { const h = nearest(d, byType[1]); addEdge(h[0], d, 1); addEdge(h[1], d, 1); });
   {
-    // each point of sale goes to its nearest DC with room (at most 62 stores per DC)
+    // each point of sale goes to its nearest DC with room (at most 70 stores per DC)
     const load = new Map(byType[2].map(d => [d, 0]));
-    const order = byType[3].slice().sort((p, q) => gdist([p.lat, p.lon], [nearest(p, byType[2])[0].lat, nearest(p, byType[2])[0].lon]) - gdist([q.lat, q.lon], [nearest(q, byType[2])[0].lat, nearest(q, byType[2])[0].lon]));
-    order.forEach(p => { const d = nearest(p, byType[2]).find(x => load.get(x) < 62); load.set(d, load.get(d) + 1); addEdge(d, p, 2); });
+    const dn = p => gdist([p.lat, p.lon], [nearest(p, byType[2])[0].lat, nearest(p, byType[2])[0].lon]);
+    const order = byType[3].slice().sort((p, q) => dn(p) - dn(q));
+    order.forEach(p => { const d = nearest(p, byType[2]).find(x => load.get(x) < 70); load.set(d, load.get(d) + 1); addEdge(d, p, 2); });
   }
   const edgesByKind = [0, 1, 2].map(k => edges.filter(e => e.kind === k));
   nodes.forEach(n => { n.out = edges.filter(e => e.a === n); n.in = edges.filter(e => e.b === n); });
@@ -202,22 +213,42 @@
   const SPR_MAT = sprite('rgba(242,245,248,.95)', 'rgba(197,204,211,.28)');
 
   // ---------- camera / projection ----------
-  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, K = 1000, F = 1500, TILT = 0.9, ca = 1, sa = 0, LAT0 = -20.42, LON0 = -40.42, Z = 1;
+  // The map is turned so the coast runs up the screen and the ocean sits on the
+  // right, under the control panel; the camera fits the region to the free area.
+  let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, K = 100, F = 1500, TILT = 0.9, ca = 1, sa = 0, Z = 1;
+  const CLAT = (REG.latMin + REG.latMax) / 2, CLON = (REG.lonMin + REG.lonMax) / 2;
+  let LAT0 = CLAT, LON0 = CLON, rc = 1, rs = 0;
+  let fitK = 100, fitX = 0, fitY = 0, zBase = 1;
+  const TILT_END = 0.92;
+  function fitMap() {
+    const portrait = W < H, availW = W - dockW, availH = H - dockH;
+    const rot = (portrait ? 58 : 38) * Math.PI / 180; rc = Math.cos(rot); rs = Math.sin(rot);
+    TILT = TILT_END; ca = Math.cos(TILT); sa = Math.sin(TILT); F = 1.15 * Math.max(W, H);
+    LAT0 = CLAT; LON0 = CLON; cx = 0; cy = 0;
+    const x0 = availW * 0.04, x1 = availW * 0.96, y0 = H * (portrait ? 0.2 : 0.13), y1 = availH * 0.97;
+    const bbox = () => { let a = Infinity, b = -Infinity, c = Infinity, d = -Infinity; for (const p of REGION) { const [x, y] = P(p[0], p[1]); a = Math.min(a, x); b = Math.max(b, x); c = Math.min(c, y); d = Math.max(d, y); } return [a, b, c, d]; };
+    let lo = 5, hi = 3000;
+    for (let i = 0; i < 40; i++) { K = (lo + hi) / 2; const [a, b, c, d] = bbox(); if (b - a <= x1 - x0 && d - c <= y1 - y0) lo = K; else hi = K; }
+    K = fitK = lo;
+    const [a, b, c, d] = bbox();
+    fitX = (x0 + x1) / 2 - (a + b) / 2; fitY = (y0 + y1) / 2 - (c + d) / 2;
+    zBase = clamp(Math.min(availW, H) / 1050, 0.45, 1);
+  }
   function setCamera(t) {
-    const base = Math.max((W - dockW) * 1.08, H * 0.95) * 0.92;
-    const intro = reduce ? 1 : easeOut(span(t, 0, 5));
-    K = base * lerp(0.78, 1, intro) * (1 + 0.035 * Math.sin(t * 0.045));
-    TILT = lerp(0.55, 0.92, reduce ? 1 : ease(span(t, 0, 5.5))) + 0.025 * Math.sin(t * 0.06);
+    const intro = reduce ? 1 : easeOut(span(t, 0, 5)), zoom = lerp(0.78, 1, intro) * (1 + 0.03 * Math.sin(t * 0.045));
+    K = fitK * zoom;
+    TILT = lerp(0.55, TILT_END, reduce ? 1 : ease(span(t, 0, 5.5))) + 0.025 * Math.sin(t * 0.06);
     ca = Math.cos(TILT); sa = Math.sin(TILT);
     F = 1.15 * Math.max(W, H);
-    LAT0 = -20.58 + 0.012 * Math.sin(t * 0.05);
-    LON0 = -40.66 + (W < H ? 0.06 : 0) + 0.015 * Math.sin(t * 0.037);
-    cx = (W - dockW) * 0.5; cy = (H - dockH) * (W < H ? 0.55 : 0.53);
-    Z = K / 1500;
+    LAT0 = CLAT + 0.09 * Math.sin(t * 0.05);
+    LON0 = CLON + 0.11 * Math.sin(t * 0.037);
+    cx = fitX; cy = fitY;
+    Z = zBase * zoom;
   }
   // project (lat, lon, height in plane px) -> [sx, sy, scale]
   function P(lat, lon, h = 0) {
-    const px = (lon - LON0) * COS * K, py = -(lat - LAT0) * K;
+    const e = (lon - LON0) * COS, n = lat - LAT0;
+    const px = (e * rc - n * rs) * K, py = -(e * rs + n * rc) * K;
     const Y = py * ca - h * sa, Zc = py * sa + h * ca;
     const s = F / (F - Zc);
     return [cx + px * s, cy + Y * s, s];
@@ -241,6 +272,7 @@
     W = r.width; H = r.height;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (W && H) fitMap();
     if (reduce && W && H) draw(30, 0);
   }
 
@@ -479,12 +511,21 @@
     ctx.save();
     ctx.globalAlpha = mapA;
     ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(94,166,255,0.07)';
-    for (let lat = -20.95; lat <= -19.85; lat += 0.05) { path([[lat, EXT.lonMin], [lat, -39.9]]); ctx.stroke(); }
-    for (let lon = -40.9; lon <= -39.9; lon += 0.05) { path([[EXT.latMin, lon], [EXT.latMax, lon]]); ctx.stroke(); }
+    for (let lat = -27; lat <= -13; lat += 1) { path([[lat, EXT.lonMin], [lat, EXT.lonMax]]); ctx.stroke(); }
+    for (let lon = -55; lon <= -37; lon += 1) { path([[EXT.latMin, lon], [EXT.latMax, lon]]); ctx.stroke(); }
+
+    // --- the region (four states) ---
+    path(REGION); ctx.closePath();
+    ctx.fillStyle = 'rgba(30,70,140,0.14)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(94,166,255,0.12)'; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.stroke();
+    path(INLAND); ctx.strokeStyle = 'rgba(140,195,255,0.42)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.setLineDash([3, 5]); ctx.strokeStyle = 'rgba(140,195,255,0.26)'; ctx.lineWidth = 1;
+    BORDERS.forEach(b => { path(b); ctx.stroke(); });
+    ctx.setLineDash([]);
 
     // --- ocean ---
-    path(LAKE); ctx.closePath();
-    const [lx1, ly1] = P(-20.4, -40.32), [lx2, ly2] = P(-20.4, -39.9);
+    path(OCEAN); ctx.closePath();
+    const [lx1, ly1] = P(-23.0, -44.0), [lx2, ly2] = P(-26.5, -39.0);
     const lg = ctx.createLinearGradient(lx1, ly1, lx2, ly2);
     lg.addColorStop(0, 'rgba(10,40,90,0.55)'); lg.addColorStop(1, 'rgba(3,12,30,0.85)');
     ctx.fillStyle = lg; ctx.fill();
@@ -492,18 +533,12 @@
     path(SHORE);
     ctx.strokeStyle = 'rgba(94,166,255,0.18)'; ctx.lineWidth = 7; ctx.stroke();
     ctx.strokeStyle = 'rgba(140,195,255,0.75)'; ctx.lineWidth = 1.4; ctx.stroke();
-    // lake depth contours
+    // depth contours, offshore to the south-east
     ctx.setLineDash([2, 6]); ctx.lineWidth = 1;
-    [0.025, 0.06, 0.11].forEach((off, i) => {
-      path(SHORE.map(p => [p[0], p[1] + off])); ctx.strokeStyle = `rgba(94,166,255,${0.12 - i * 0.03})`; ctx.stroke();
+    [0.35, 0.8, 1.4].forEach((off, i) => {
+      path(SHORE.map(p => [p[0] - off * 0.7, p[1] + off * 0.75])); ctx.strokeStyle = `rgba(94,166,255,${0.12 - i * 0.03})`; ctx.stroke();
     });
     ctx.setLineDash([]);
-    // bay and channel
-    CHANNELS.forEach(c => {
-      path(c); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-      ctx.strokeStyle = 'rgba(120,180,255,0.28)'; ctx.lineWidth = Math.max(2.5, 0.0085 * K * ca); ctx.stroke();
-      ctx.strokeStyle = 'rgba(7,28,62,1)'; ctx.lineWidth = Math.max(1.5, 0.0065 * K * ca); ctx.stroke();
-    });
 
     // --- rivers ---
     ctx.lineWidth = 1.1; ctx.strokeStyle = 'rgba(80,150,230,0.32)';
