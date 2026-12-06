@@ -189,7 +189,7 @@
   // ---------- camera / projection ----------
   let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, K = 1000, F = 1500, TILT = 0.9, ca = 1, sa = 0, LAT0 = -20.42, LON0 = -40.42, Z = 1;
   function setCamera(t) {
-    const base = Math.max(W * 1.08, H * 0.95) * 1.38;
+    const base = Math.max(W * 1.08, H * 0.95) * 1.18;
     const intro = reduce ? 1 : easeOut(span(t, 0, 5));
     K = base * lerp(0.78, 1, intro) * (1 + 0.035 * Math.sin(t * 0.045));
     TILT = lerp(0.55, 0.92, reduce ? 1 : ease(span(t, 0, 5.5))) + 0.025 * Math.sin(t * 0.06);
