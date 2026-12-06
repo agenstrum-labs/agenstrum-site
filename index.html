@@ -46,20 +46,63 @@
         <span class="soon-pill"><span class="dot" aria-hidden="true"></span>Coming soon</span>
       </header>
 
-      <aside class="legend" aria-label="Legend">
-        <ul>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V11l5-3v3l5-3v3l5-3v12z"/></svg><span>Suppliers</span><b>50</b></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z"/><circle cx="12" cy="12" r="2.2" class="fill"/></svg><span>Hubs</span><b>2</b></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V10L12 4.5 20.5 10v10z"/><path d="M9 20v-5.5h6V20"/></svg><span>Distribution centers</span><b>5</b></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.6" class="fill"/></svg><span>Points of sale</span><b>100</b></li>
-        </ul>
-        <ul class="flows">
-          <li><i class="sw sw-mat" aria-hidden="true"></i><span>Material flow</span></li>
-          <li><i class="sw sw-info" aria-hidden="true"></i><span>Information flow</span></li>
-        </ul>
-      </aside>
-
-      <footer class="bottom">© <span id="year">2026</span> AGENSTRUM Labs</footer>
+      <div class="dock">
+        <section class="panel" aria-label="Digital twin control panel">
+          <div class="tp-block tp-feed">
+            <h2 class="tp-head"><span class="live-dot" aria-hidden="true"></span><span>Agent activity</span><span class="tp-sub">4 orchestration agents</span></h2>
+            <ol class="feed" aria-live="off"></ol>
+          </div>
+          <div class="tp-block tp-kpis">
+            <h2 class="tp-head"><span>Network KPIs</span><span class="tp-sub">Simulated data</span></h2>
+            <div class="kpis">
+              <div class="kpi" data-kpi="fill">
+                <span class="k-label">Fill rate</span>
+                <span class="k-row"><span class="k-val">–</span><span class="k-delta"></span></span>
+                <svg class="k-spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+              </div>
+              <div class="kpi" data-kpi="otif">
+                <span class="k-label">OTIF</span>
+                <span class="k-row"><span class="k-val">–</span><span class="k-delta"></span></span>
+                <svg class="k-spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+              </div>
+              <div class="kpi" data-kpi="inv">
+                <span class="k-label">Inventory (days)</span>
+                <span class="k-row"><span class="k-val">–</span><span class="k-delta"></span></span>
+                <svg class="k-spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+              </div>
+              <div class="kpi" data-kpi="cts">
+                <span class="k-label">Cost-to-serve / unit</span>
+                <span class="k-row"><span class="k-val">–</span><span class="k-delta"></span></span>
+                <svg class="k-spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+              </div>
+              <div class="kpi" data-kpi="co2">
+                <span class="k-label">CO₂e kg / unit</span>
+                <span class="k-row"><span class="k-val">–</span><span class="k-delta"></span></span>
+                <svg class="k-spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+              </div>
+              <div class="kpi" data-kpi="dec">
+                <span class="k-label">Agent decisions today</span>
+                <span class="k-row"><span class="k-val">–</span><span class="k-delta"></span></span>
+                <svg class="k-spark" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true"><path d=""/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="tp-block tp-legend">
+            <h2 class="tp-head"><span>Network</span></h2>
+            <ul class="legend">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V11l5-3v3l5-3v3l5-3v12z"/></svg><span>Suppliers</span><b>50</b></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.4 4.25v8.5L12 20.5l-7.4-4.25v-8.5z"/><circle cx="12" cy="12" r="2.2" class="fill"/></svg><span>Hubs</span><b>2</b></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20V10L12 4.5 20.5 10v10z"/><path d="M9 20v-5.5h6V20"/></svg><span>Distribution centers</span><b>5</b></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.6" class="fill"/></svg><span>Points of sale</span><b>100</b></li>
+            </ul>
+            <ul class="legend flows">
+              <li><i class="sw sw-mat" aria-hidden="true"></i><span>Material flow</span></li>
+              <li><i class="sw sw-info" aria-hidden="true"></i><span>Information flow</span></li>
+            </ul>
+          </div>
+        </section>
+        <footer class="bottom">© <span id="year">2026</span> AGENSTRUM Labs</footer>
+      </div>
     </main>
 
     <script src="js/coming-soon.js"></script>

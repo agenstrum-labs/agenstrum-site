@@ -18,7 +18,7 @@
 
   const C = {
     ion: '#5EA6FF', ionHi: '#9CCBFF', ti: '#C5CCD3', white: '#F2F5F8',
-    ok: '#3CC48A', warn: '#F2A541', lakeA: '#04142C', lakeB: '#061C3D'
+    ok: '#3CC48A', warn: '#F2A541', bad: '#F06A6E', lakeA: '#04142C', lakeB: '#061C3D'
   };
 
   // ---------- helpers ----------
@@ -130,6 +130,8 @@
       addNode(3, lat, lon);
     }
   }
+  const PREFIX = ['SUP-', 'HUB-', 'DC-', 'PoS-'], PAD = [2, 1, 1, 3];
+  nodes.forEach(n => { n.name = PREFIX[n.type] + String(n.idx + 1).padStart(PAD[n.type], '0'); n.status = 0; n.statusUntil = 0; });
   const nearest = (n, list) => list.slice().sort((a, b) => gdist([a.lat, a.lon], [n.lat, n.lon]) - gdist([b.lat, b.lon], [n.lat, n.lon]));
   function addEdge(a, b, k) { const e = { a, b, kind: k, id: edges.length, len: 1, hi: 0 }; edges.push(e); return e; }
   byType[0].forEach(s => { const h = nearest(s, byType[1]); addEdge(s, h[0], 0); if (rng() < 0.3) addEdge(s, h[1], 0); });
@@ -183,7 +185,7 @@
     F = 1.15 * Math.max(W, H);
     LAT0 = 41.86 + 0.018 * Math.sin(t * 0.05);
     LON0 = -87.88 + (W < H ? 0.07 : 0) + 0.025 * Math.sin(t * 0.037);
-    cx = W * 0.5; cy = H * (W < H ? 0.52 : 0.5);
+    cx = W * 0.5; cy = (H - dockH) * (W < H ? 0.55 : 0.52);
     Z = K / 1500;
   }
   // project (lat, lon, height in plane px) -> [sx, sy, scale]
@@ -195,7 +197,14 @@
   }
   const planeLen = (a, b) => gdist([a.lat, a.lon], [b.lat, b.lon]) * K;
 
+  const dockEl = document.querySelector('.dock');
+  let dockH = 0;
+  function measureDock() {
+    dockH = dockEl ? dockEl.getBoundingClientRect().height : 0;
+    document.documentElement.style.setProperty('--dock-h', Math.round(dockH) + 'px');
+  }
   function resize() {
+    measureDock();
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
@@ -205,7 +214,7 @@
   }
 
   // ---------- particles ----------
-  let mats = [], infos = [], beams = [];
+  let mats = [], infos = [], beams = [], lateral = [];
   // ground curve between two nodes, bowed sideways
   function groundAt(e, t) {
     const a = e.a, b = e.b;
@@ -275,6 +284,132 @@
   }
 
   let matAcc = 0, infoAcc = 0, beamAcc = 0;
+
+  // ---------- control panel: agent activity log + KPIs (simulated) ----------
+  const feed = document.querySelector('.feed');
+  const kpiUI = {};
+  document.querySelectorAll('.kpi').forEach(el => { kpiUI[el.dataset.kpi] = { el, val: el.querySelector('.k-val'), delta: el.querySelector('.k-delta'), path: el.querySelector('.k-spark path') }; });
+  const ROLE = { pur: ['Purchasing', '#5EA6FF', 0], risk: ['Risk', '#F2A541', 0], net: ['Network', '#A9C1E4', 1], plan: ['Planning', '#7FB8FF', 2], alloc: ['Allocation', '#3CC48A', 3], perf: ['Performance', '#C5CCD3', 2] };
+  const fmt = n => new Intl.NumberFormat('en-US').format(n);
+  const KP = {
+    fill: { v: 97.4, target: 98.8, dip: 0, f: v => v.toFixed(1) + '%', good: 1, hist: [] },
+    otif: { v: 94.6, target: 96.7, dip: 0, f: v => v.toFixed(1) + '%', good: 1, hist: [] },
+    inv:  { v: 33.8, target: 26.9, dip: 0, f: v => v.toFixed(1), good: -1, hist: [] },
+    cts:  { v: 2.61, target: 2.29, dip: 0, f: v => '$' + v.toFixed(2), good: -1, hist: [] },
+    co2:  { v: 0.92, target: 0.78, dip: 0, f: v => v.toFixed(2), good: -1, hist: [] },
+    dec:  { v: 2140 + ((Math.random() * 500) | 0), f: v => fmt(Math.round(v)), good: 1, hist: [] }
+  };
+  function tickKpis() {
+    ['fill', 'otif', 'inv', 'cts', 'co2'].forEach(k => {
+      const q = KP[k];
+      q.v += (q.target - q.v) * 0.035 + (Math.random() - 0.5) * (k === 'inv' ? 0.08 : k === 'cts' || k === 'co2' ? 0.004 : 0.06);
+      q.dip *= 0.82;
+    });
+    KP.dec.v += Math.random() < 0.7 ? 1 + ((Math.random() * 2) | 0) : 0;
+    Object.values(KP).forEach(q => { q.hist.push(q.v - (q.dip || 0)); if (q.hist.length > 48) q.hist.shift(); });
+    renderKpis();
+  }
+  function renderKpis() {
+    Object.keys(KP).forEach(k => {
+      const q = KP[k], ui = kpiUI[k];
+      if (!ui) return;
+      const shown = q.v - (q.dip || 0), h = q.hist;
+      ui.val.textContent = q.f(shown);
+      if (h.length > 1) {
+        const d = shown - h[Math.max(0, h.length - 30)], small = k === 'cts' || k === 'co2';
+        const tiny = Math.abs(d) < (k === 'dec' ? 0.5 : small ? 0.005 : 0.05);
+        ui.delta.className = 'k-delta' + (tiny ? '' : d * q.good > 0 ? ' up' : ' down');
+        ui.delta.textContent = tiny ? '' : (d > 0 ? '▲ ' : '▼ ') + (k === 'dec' ? fmt(Math.round(Math.abs(d))) : Math.abs(d).toFixed(small ? 2 : 1));
+        const lo = Math.min(...h), hi = Math.max(...h), r = hi - lo || 1;
+        ui.path.setAttribute('d', h.map((v, i) => (i ? 'L' : 'M') + (i / 47 * 100).toFixed(1) + ' ' + (20 - (v - lo) / r * 18).toFixed(1)).join(' '));
+      }
+      ui.el.classList.toggle('flash', (q.dip || 0) > 0.25);
+    });
+  }
+  function log(role, msg) {
+    if (!feed) return;
+    const [name, color, ech] = ROLE[role];
+    const li = document.createElement('li');
+    const time = document.createElement('time');
+    time.textContent = new Date().toLocaleTimeString('en-GB', { hour12: false });
+    const tag = document.createElement('span'); tag.className = 'tag'; tag.style.setProperty('--c', color); tag.textContent = name;
+    const m = document.createElement('span'); m.className = 'msg'; m.textContent = msg; m.title = msg;
+    li.append(time, tag, m);
+    feed.prepend(li);
+    while (feed.children.length > 6) feed.lastChild.remove();
+    KP.dec.v += 1 + ((Math.random() * 3) | 0);
+    const agent = MAINS.find(a => a.ech === ech); if (agent) agent.glow = 1;
+  }
+  const agentOf = type => MAINS.find(m => m.ech === type);
+  const command = n => spawnBeam(agentOf(n.type), n, true);
+  const setStatus = (n, s, secs, now) => { n.status = s; n.statusUntil = now + secs; };
+  const burst = (e, n, gap = 170, delay = 0) => { for (let i = 0; i < n; i++) setTimeout(() => spawnMat(e), delay + i * gap); };
+  const hubEdge = d => edges.find(e => e.kind === 1 && e.b === d);
+  const units = (a, b) => fmt(Math.round(rand(a, b)) * 10);
+
+  const EVENTS = [
+    { w: 3, run(now) {   // replenishment hub -> DC
+      const dc = pick(byType[2]), e = hubEdge(dc);
+      command(dc); spawnInfo(e, true); e.hi = 1; e.hiC = C.ionHi;
+      burst(e, 5, 170, 450);
+      log('plan', `Replenishment released ${e.a.name} → ${dc.name}: ${units(40, 160)} units`);
+    } },
+    { w: 2.6, run(now) { // demand spike at a PoS, lateral transfer between DCs
+      const p = pick(byType[3]), dA = edges.find(e => e.kind === 2 && e.b === p).a;
+      const dB = nearest(dA, byType[2].filter(d => d !== dA))[0];
+      setStatus(p, 1, 4, now); command(p);
+      spawnInfo(edges.find(e => e.kind === 2 && e.b === p), true);
+      const lat = { a: dB, b: dA, kind: 1, id: 900 + lateral.length, until: now + 5, hi: 0 };
+      lateral.push(lat); burst(lat, 4, 200, 400);
+      KP.fill.dip += 0.5;
+      log('alloc', `Demand spike at ${p.name} (+${Math.round(rand(22, 46))}%); ${units(6, 18)} units moved ${dB.name} → ${dA.name}`);
+    } },
+    { w: 1.3, run(now) { // supplier lead-time risk -> re-source
+      const s = pick(byType[0]), e0 = s.out[0];
+      const alt = byType[0].filter(o => o !== s && o.out.some(e => e.b === e0.b));
+      const a = alt.length ? nearest(s, alt)[0] : pick(byType[0]);
+      setStatus(s, 2, 8, now); command(s);
+      s.out.forEach(e => { e.hi = 1; e.hiC = C.bad; });
+      KP.otif.dip += 0.9;
+      log('risk', `Lead-time risk at ${s.name}; ${Math.round(rand(4, 8)) * 10}% re-sourced to ${a.name}`);
+      setTimeout(() => { const ae = a.out.find(e => e.b === e0.b) || a.out[0]; ae.hi = 1; ae.hiC = C.ok; burst(ae, 4); command(a); }, 1800);
+    } },
+    { w: 1.6, run(now) { // PO split across two suppliers
+      const h = pick(byType[1]), ins = edges.filter(e => e.kind === 0 && e.b === h);
+      if (ins.length < 2) return;
+      const e1 = pick(ins); let e2 = pick(ins); if (e2 === e1) e2 = ins.find(e => e !== e1);
+      [e1, e2].forEach(e => { e.hi = 1; e.hiC = C.ionHi; spawnInfo(e, true); burst(e, 3, 170, 600); });
+      command(e1.a);
+      const pc = Math.round(rand(5, 7)) * 10;
+      log('pur', `PO split across ${e1.a.name} and ${e2.a.name} (${pc}/${100 - pc})`);
+    } },
+    { w: 1, run(now) {   // hub capacity -> re-route via the other hub
+      const h = pick(byType[1]), other = byType[1].find(x => x !== h);
+      setStatus(h, 1, 6, now); command(h);
+      const outs = edges.filter(e => e.kind === 1 && e.a === other).slice(0, 2);
+      outs.forEach(e => { e.hi = 1; e.hiC = C.ionHi; burst(e, 3, 180, 300); });
+      log('net', `${h.name} at ${Math.round(rand(89, 97))}% capacity; ${outs.length} lanes re-routed via ${other.name}`);
+    } },
+    { w: 0.8, run() {    // forecast refresh: demand signals from every PoS
+      byType[3].forEach(p => setTimeout(() => spawnInfo(edges.find(e => e.kind === 2 && e.b === p), true), rand(0, 900)));
+      setTimeout(() => byType[2].forEach(d => spawnInfo(hubEdge(d), true)), 1000);
+      log('plan', `Forecast refreshed for 100 PoS; error ${rand(6.5, 9.5).toFixed(1)}%`);
+    } },
+    { w: 1, run(now) {   // OTIF anomaly on a hub -> DC lane
+      const e = pick(edgesByKind[1]); e.hi = 1; e.hiC = C.warn; command(e.b);
+      KP.otif.dip += 0.4;
+      log('perf', `OTIF anomaly ${e.a.name} → ${e.b.name}; root cause: carrier delay`);
+    } },
+    { w: 0.6, run() {    // safety stock re-positioning
+      edgesByKind[1].forEach(e => { e.hi = 0.8; e.hiC = C.ionHi; });
+      KP.inv.v -= 0.4;
+      log('plan', `Safety stock re-positioned upstream; inventory −${rand(3, 7).toFixed(1)}%`);
+    } }
+  ];
+  const W_SUM = EVENTS.reduce((a, e) => a + e.w, 0);
+  function runEvent(now) { let r = Math.random() * W_SUM; for (const ev of EVENTS) { r -= ev.w; if (r <= 0) { ev.run(now); return; } } }
+  let nextEvent = LIVE + 1.2, nextKpi = 0, booted = false;
+  for (let i = 0; i < 30; i++) tickKpis();
 
   function draw(t, dt) {
     if (!W || !H) { resize(); if (!W || !H) return; }
@@ -347,8 +482,17 @@
       path(pts);
       const base = e.kind === 2 ? 0.16 : e.kind === 1 ? 0.34 : 0.22;
       ctx.strokeStyle = rgba(C.ion, base * a); ctx.lineWidth = e.kind === 1 ? 1.6 : 1; ctx.stroke();
-      if (e.hi > 0.01) { ctx.strokeStyle = rgba(C.ionHi, 0.6 * e.hi); ctx.lineWidth = 2.2; ctx.stroke(); e.hi = Math.max(0, e.hi - dt * 0.8); }
+      if (e.hi > 0.01) { ctx.strokeStyle = rgba(e.hiC || C.ionHi, 0.75 * e.hi); ctx.lineWidth = 2.4; ctx.stroke(); e.hi = Math.max(0, e.hi - dt * 0.35); }
     }
+    lateral = lateral.filter(l => {
+      if (t > l.until && !mats.some(p => p.e === l)) return false;
+      const pts = []; for (let i = 0; i <= 14; i++) pts.push(groundAt(l, i / 14));
+      path(pts);
+      ctx.setLineDash([5, 5]); ctx.lineDashOffset = -t * 30;
+      ctx.strokeStyle = rgba(C.ok, 0.85 * clamp((l.until - t) / 1.5 + 0.3)); ctx.lineWidth = 2; ctx.stroke();
+      ctx.setLineDash([]); ctx.lineDashOffset = 0;
+      return true;
+    });
     ctx.restore();
 
     // --- flows ---
@@ -399,12 +543,19 @@
         ctx.strokeStyle = rgba(C.ion, 0.45 * (1 - ph));
         ctx.beginPath(); ctx.ellipse(x, y, (16 + ph * 26) * g, (16 + ph * 26) * g * ca, 0, 0, TAU); ctx.stroke();
       }
+      if (n.status && t > n.statusUntil) n.status = 0;
+      if (n.status) {
+        const col = n.status === 2 ? C.bad : C.warn, ph = (t * 1.4) % 1;
+        ctx.strokeStyle = rgba(col, 0.9 * (1 - ph)); ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.ellipse(x, y, (10 + ph * 34) * g, (10 + ph * 34) * g * ca, 0, 0, TAU); ctx.stroke();
+        ctx.fillStyle = rgba(col, 0.18); ctx.beginPath(); ctx.ellipse(x, y, 16 * g, 16 * g * ca, 0, 0, TAU); ctx.fill();
+      }
       if (n.hot > 0.05) { ctx.globalAlpha = n.a * n.hot * 0.6; ctx.drawImage(SPR_INFO, x - 14 * g, y - 14 * g, 28 * g, 28 * g); ctx.globalAlpha = n.a; }
       const sz = [6.5, 10, 9, 3.4][n.type] * g;
       const gy = n.type === 3 ? y : y - sz * 0.9;
       glyph(n.type, x, gy, sz);
       ctx.fillStyle = n.type === 3 ? rgba(C.ionHi, 0.9) : '#08182F'; ctx.fill();
-      ctx.lineWidth = n.type === 3 ? 1 : 1.4; ctx.strokeStyle = n.type === 3 ? rgba(C.white, 0.85) : (n.type === 0 ? C.ti : C.ionHi); ctx.stroke();
+      ctx.lineWidth = n.type === 3 ? 1 : 1.4; ctx.strokeStyle = n.status === 2 ? C.bad : n.status === 1 ? C.warn : n.type === 3 ? rgba(C.white, 0.85) : (n.type === 0 ? C.ti : C.ionHi); ctx.stroke();
       if (n.type === 1) { ctx.fillStyle = C.ion; ctx.beginPath(); ctx.arc(x, gy, sz * 0.25, 0, TAU); ctx.fill(); }
       ctx.restore();
     }
@@ -453,6 +604,13 @@
       return true;
     });
     ctx.restore();
+
+    // --- agent events and KPIs ---
+    if (live && !reduce) {
+      if (!booted) { booted = true; log('net', `Twin synced: ${nodes.length} nodes, 4 orchestration agents online`); }
+      if (t >= nextEvent) { runEvent(t); nextEvent = t + rand(2.4, 4.0); }
+      if (t >= nextKpi) { tickKpis(); nextKpi = t + 1; }
+    }
 
     // --- emblem intro, split, and the four orchestration agents ---
     const ecx = W / 2, ecy = H * 0.46;
@@ -562,6 +720,7 @@
   function pause() { if (!running) return; running = false; pausedAt = performance.now(); cancelAnimationFrame(raf); }
 
   const ready = () => {
+    if (reduce) { [0, 1, 3, 2].forEach(i => { try { EVENTS[i].run(30); } catch (e) {} }); mats = []; infos = []; beams = []; lateral = []; }
     resize();
     if (reduce) { draw(30, 0); crawlFrame(30); } else play();
   };
