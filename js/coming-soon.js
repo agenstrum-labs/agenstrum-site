@@ -4,7 +4,7 @@
 // unlabeled map (coastline, bay, highways, rivers, city lights; geography
 // loosely modelled on a coastal metro area and its southern coast). The AGENSTRUM emblem splits into its four
 // orchestration agents, one per echelon (suppliers, hubs, DCs, points of sale),
-// which deploy the network: 50 suppliers, 2 hubs, 5 DCs and 100 points of sale.
+// which deploy the network: 50 suppliers, 2 hubs, 5 DCs and 250 points of sale.
 // Material moves on the ground; information arcs through the air, upstream.
 // A Star Wars style crawl alternates the value proposition with COMING SOON.
 (function () {
@@ -42,10 +42,10 @@
   function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
 
   // ---------- geography (lat, lon); approximate, unlabeled ----------
-  const EXT = { latMin: -20.95, latMax: -19.86, lonMin: -40.90, lonMax: -40.02 };
+  const EXT = { latMin: -21.22, latMax: -19.86, lonMin: -41.30, lonMax: -40.02 };
   // Coastline, north to south; the ocean lies to the east
-  const SHORE = [[-19.84,-40.16],[-19.90,-40.165],[-19.98,-40.172],[-20.04,-40.185],[-20.08,-40.19],[-20.13,-40.18],[-20.17,-40.19],[-20.21,-40.21],[-20.24,-40.235],[-20.26,-40.255],[-20.27,-40.275],[-20.285,-40.284],[-20.30,-40.286],[-20.312,-40.289],[-20.318,-40.292],[-20.325,-40.286],[-20.335,-40.279],[-20.35,-40.282],[-20.365,-40.288],[-20.38,-40.295],[-20.40,-40.305],[-20.43,-40.318],[-20.46,-40.33],[-20.49,-40.343],[-20.52,-40.356],[-20.55,-40.372],[-20.58,-40.395],[-20.61,-40.425],[-20.64,-40.458],[-20.655,-40.478],[-20.668,-40.492],[-20.68,-40.503],[-20.70,-40.515],[-20.72,-40.53],[-20.74,-40.545],[-20.77,-40.567],[-20.80,-40.60],[-20.83,-40.64],[-20.87,-40.68],[-20.92,-40.72],[-20.98,-40.76]];
-  const LAKE = SHORE.concat([[-20.98,-39.70],[-19.84,-39.70]]);   // the ocean
+  const SHORE = [[-19.84,-40.16],[-19.90,-40.165],[-19.98,-40.172],[-20.04,-40.185],[-20.08,-40.19],[-20.13,-40.18],[-20.17,-40.19],[-20.21,-40.21],[-20.24,-40.235],[-20.26,-40.255],[-20.27,-40.275],[-20.285,-40.284],[-20.30,-40.286],[-20.312,-40.289],[-20.318,-40.292],[-20.325,-40.286],[-20.335,-40.279],[-20.35,-40.282],[-20.365,-40.288],[-20.38,-40.295],[-20.40,-40.305],[-20.43,-40.318],[-20.46,-40.33],[-20.49,-40.343],[-20.52,-40.356],[-20.55,-40.372],[-20.58,-40.395],[-20.61,-40.425],[-20.64,-40.458],[-20.655,-40.478],[-20.668,-40.492],[-20.68,-40.503],[-20.70,-40.515],[-20.72,-40.53],[-20.74,-40.545],[-20.77,-40.567],[-20.80,-40.60],[-20.83,-40.64],[-20.87,-40.68],[-20.92,-40.72],[-20.97,-40.76],[-21.02,-40.81],[-21.06,-40.84],[-21.11,-40.88],[-21.17,-40.92],[-21.25,-40.96],[-21.32,-41.00]];
+  const LAKE = SHORE.concat([[-21.32,-39.70],[-19.84,-39.70]]);   // the ocean
   // Bay and channel around the island at the heart of the metro (drawn as water)
   const CHANNELS = [
     [[-20.318,-40.292],[-20.322,-40.305],[-20.323,-40.322],[-20.318,-40.338],[-20.305,-40.350],[-20.29,-40.352],[-20.275,-40.345],[-20.265,-40.33],[-20.262,-40.315],[-20.268,-40.298],[-20.276,-40.284]]
@@ -53,17 +53,21 @@
   const HIGHWAYS = [
     [[-19.86,-40.42],[-19.92,-40.39],[-19.98,-40.37],[-20.06,-40.33],[-20.13,-40.30],[-20.19,-40.27],[-20.22,-40.265]],
     [[-20.22,-40.265],[-20.235,-40.30],[-20.25,-40.34],[-20.28,-40.38],[-20.31,-40.41],[-20.35,-40.45],[-20.39,-40.48]],
-    [[-20.39,-40.48],[-20.45,-40.52],[-20.52,-40.55],[-20.60,-40.57],[-20.66,-40.59],[-20.73,-40.63],[-20.80,-40.69],[-20.88,-40.75],[-20.95,-40.80]],
-    [[-20.33,-40.37],[-20.35,-40.42],[-20.385,-40.48],[-20.40,-40.55],[-20.41,-40.63],[-20.40,-40.72],[-20.38,-40.90]],
+    [[-20.39,-40.48],[-20.45,-40.52],[-20.52,-40.55],[-20.60,-40.57],[-20.66,-40.59],[-20.73,-40.63],[-20.80,-40.69],[-20.88,-40.75],[-20.95,-40.80],[-21.03,-40.90],[-21.12,-41.00],[-21.22,-41.08]],
+    [[-20.33,-40.37],[-20.35,-40.42],[-20.385,-40.48],[-20.40,-40.55],[-20.41,-40.63],[-20.40,-40.72],[-20.38,-40.90],[-20.37,-41.05],[-20.33,-41.30]],
     [[-20.27,-40.28],[-20.24,-40.25],[-20.20,-40.222],[-20.15,-40.20],[-20.08,-40.205],[-20.00,-40.19],[-19.88,-40.18]],
     [[-20.27,-40.28],[-20.29,-40.30],[-20.305,-40.32],[-20.318,-40.34],[-20.33,-40.37]],
-    [[-20.325,-40.29],[-20.36,-40.30],[-20.40,-40.315],[-20.45,-40.335],[-20.50,-40.355],[-20.55,-40.385],[-20.60,-40.42],[-20.64,-40.47],[-20.67,-40.51],[-20.72,-40.545],[-20.78,-40.59],[-20.84,-40.65],[-20.92,-40.73]],
+    [[-20.325,-40.29],[-20.36,-40.30],[-20.40,-40.315],[-20.45,-40.335],[-20.50,-40.355],[-20.55,-40.385],[-20.60,-40.42],[-20.64,-40.47],[-20.67,-40.51],[-20.72,-40.545],[-20.78,-40.59],[-20.84,-40.65],[-20.92,-40.73],[-20.98,-40.78],[-21.05,-40.835],[-21.12,-40.89]],
     [[-20.34,-40.30],[-20.345,-40.33],[-20.34,-40.36],[-20.33,-40.38]],
     [[-20.312,-40.295],[-20.326,-40.288]],
     [[-20.36,-40.31],[-20.37,-40.36],[-20.38,-40.42],[-20.385,-40.48]],
     [[-20.13,-40.30],[-20.15,-40.24],[-20.17,-40.195]],
     [[-20.66,-40.505],[-20.65,-40.55],[-20.64,-40.59]],
-    [[-20.06,-40.33],[-20.03,-40.45],[-20.00,-40.58],[-19.98,-40.75]]
+    [[-20.06,-40.33],[-20.03,-40.45],[-20.00,-40.58],[-19.98,-40.75]],
+    [[-20.41,-40.66],[-20.50,-40.68],[-20.60,-40.72],[-20.66,-40.75],[-20.75,-40.72],[-20.80,-40.66]],
+    [[-20.66,-40.75],[-20.70,-40.88],[-20.78,-41.00],[-20.85,-41.12]],
+    [[-20.85,-40.74],[-20.90,-40.82],[-20.95,-40.92],[-21.02,-40.90]],
+    [[-20.37,-41.05],[-20.48,-41.02],[-20.60,-41.00],[-20.75,-41.05],[-20.85,-41.12],[-20.95,-41.18]]
   ];
   const RIVERS = [
     [[-20.02,-40.62],[-20.05,-40.55],[-20.12,-40.48],[-20.18,-40.42],[-20.23,-40.38],[-20.262,-40.345]],
@@ -71,10 +75,12 @@
     [[-20.31,-40.52],[-20.33,-40.46],[-20.34,-40.41],[-20.33,-40.36]],
     [[-20.58,-40.70],[-20.62,-40.62],[-20.65,-40.55],[-20.665,-40.497]],
     [[-20.70,-40.85],[-20.75,-40.75],[-20.78,-40.68],[-20.80,-40.605]],
-    [[-19.94,-40.45],[-19.98,-40.32],[-20.02,-40.24],[-20.04,-40.186]]
+    [[-19.94,-40.45],[-19.98,-40.32],[-20.02,-40.24],[-20.04,-40.186]],
+    [[-20.55,-41.10],[-20.70,-41.00],[-20.85,-40.95],[-20.98,-40.88],[-21.04,-40.84]],
+    [[-20.62,-40.92],[-20.70,-40.85],[-20.80,-40.80],[-20.85,-40.74]]
   ];
   const CORE = [-20.31, -40.33];
-  const TOWNS = [[-20.30,-40.31,1],[-20.35,-40.30,1],[-20.20,-40.25,0.9],[-20.27,-40.40,0.9],[-20.39,-40.49,0.6],[-20.66,-40.50,0.8],[-20.15,-40.19,0.5],[-20.13,-40.30,0.6],[-20.43,-40.33,0.5],[-20.78,-40.60,0.4],[-20.06,-40.20,0.35],[-20.41,-40.62,0.3]];
+  const TOWNS = [[-20.30,-40.31,1],[-20.35,-40.30,1],[-20.20,-40.25,0.9],[-20.27,-40.40,0.9],[-20.39,-40.49,0.6],[-20.66,-40.50,0.8],[-20.15,-40.19,0.5],[-20.13,-40.30,0.6],[-20.43,-40.33,0.5],[-20.78,-40.60,0.45],[-20.06,-40.20,0.35],[-20.41,-40.62,0.4],[-20.36,-40.66,0.45],[-20.64,-40.75,0.35],[-20.84,-40.73,0.45],[-21.04,-40.83,0.55],[-20.85,-41.11,0.6],[-20.60,-41.00,0.3]];
 
   function inPoly(lat, lon, poly) {
     let inside = false;
@@ -95,11 +101,11 @@
     const hwPts = HIGHWAYS.flat();
     const tw = TOWNS.flatMap(tn => Array(Math.round(tn[2] * 10)).fill(tn));
     let guard = 0;
-    while (LIGHTS.length < 3200 && guard++ < 60000) {
+    while (LIGHTS.length < 3800 && guard++ < 80000) {
       const r = rng(); let lat, lon;
       if (r < 0.55) { const c = tw[(rng() * tw.length) | 0]; const k = c[2]; lat = c[0] + gauss() * 0.035 * k; lon = c[1] + gauss() * 0.032 * k; }
       else if (r < 0.85) { const p = pick(hwPts); lat = p[0] + gauss() * 0.008; lon = p[1] + gauss() * 0.009; }
-      else { lat = lerp(EXT.latMin, EXT.latMax, rng()); lon = lerp(EXT.lonMin, -40.2, rng()); if (rng() < 0.7) continue; }
+      else { lat = lerp(EXT.latMin, EXT.latMax, rng()); lon = lerp(EXT.lonMin, -40.2, rng()); if (rng() < 0.6) continue; }
       if (!onLand(lat, lon)) continue;
       LIGHTS.push({ lat, lon, a: 0.12 + rng() * 0.5, z: rng() < 0.08 ? 1.6 : 1, w: rng() < 0.25 });
     }
@@ -108,32 +114,41 @@
   // ---------- network ----------
   const nodes = [], byType = [[], [], [], []], edges = [];
   function addNode(type, lat, lon) { const n = { type, lat, lon, idx: byType[type].length, appear: 0, hot: 0, x: 0, y: 0, s: 1, vis: false }; nodes.push(n); byType[type].push(n); return n; }
-  // Suppliers: industrial corridors around the metro (50)
+  // Spread across the whole region (land only)
+  const REG = { latMin: -21.12, latMax: -19.97, lonMin: -41.20, lonMax: -40.17 };
+  const randLand = () => { for (let g = 0; g < 400; g++) { const lat = lerp(REG.latMin, REG.latMax, rng()), lon = lerp(REG.lonMin, REG.lonMax, rng()); if (onLand(lat, lon)) return [lat, lon]; } return CORE; };
+  const hwPts = HIGHWAYS.flat();
+  // Suppliers (50): evenly spaced across the region, half of them along the highways
   {
-    const hwPts = HIGHWAYS.flat(); let guard = 0;
-    while (byType[0].length < 50 && guard++ < 20000) {
-      const p = pick(hwPts);
-      const lat = p[0] + gauss() * 0.025, lon = p[1] + gauss() * 0.03;
-      const d = gdist([lat, lon], CORE);
-      if (d < 0.07 || d > 0.6 || !onLand(lat, lon)) continue;
-      if (byType[0].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.03)) continue;
+    let guard = 0;
+    while (byType[0].length < 50 && guard++ < 40000) {
+      let lat, lon;
+      if (rng() < 0.5) { const p = hwPts[(rng() * hwPts.length) | 0]; lat = p[0] + gauss() * 0.03; lon = p[1] + gauss() * 0.035; }
+      else [lat, lon] = randLand();
+      if (!onLand(lat, lon) || lat < REG.latMin || lat > REG.latMax || lon < REG.lonMin || lon > REG.lonMax) continue;
+      if (byType[0].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.075)) continue;
       addNode(0, lat, lon);
     }
   }
-  // Hubs (2): port-side logistics zone and the northern industrial district
-  addNode(1, -20.335, -40.40);
-  addNode(1, -20.185, -40.285);
-  // Distribution centers (5), from the north of the metro down to the southern coast
-  [[-20.11, -40.30], [-20.36, -40.455], [-20.42, -40.36], [-20.405, -40.52], [-20.625, -40.535]].forEach(p => addNode(2, p[0], p[1]));
-  // Points of sale (100): dense in the core, thinning into the suburbs
+  // Hubs (2): northern port and industrial district; southern logistics park on the main highway
+  addNode(1, -20.18, -40.29);
+  addNode(1, -20.74, -40.67);
+  // Distribution centers (5), from the north of the region to the far south
+  [[-20.04, -40.31], [-20.36, -40.45], [-20.42, -40.82], [-20.66, -40.55], [-20.98, -40.86]].forEach(p => addNode(2, p[0], p[1]));
+  // Points of sale (250): metro, coastal and inland towns, and along the highways
   {
+    const TW = [[-20.30,-40.31,1],[-20.35,-40.30,1],[-20.20,-40.25,0.8],[-20.27,-40.40,0.8],[-20.39,-40.49,0.5],[-20.66,-40.50,0.8],[-20.15,-40.19,0.4],
+                [-20.06,-40.20,0.4],[-20.00,-40.31,0.4],[-20.36,-40.66,0.5],[-20.41,-40.69,0.4],[-20.64,-40.75,0.4],[-20.80,-40.65,0.5],
+                [-20.84,-40.73,0.5],[-21.04,-40.83,0.6],[-20.85,-41.11,0.6],[-20.60,-41.00,0.35],[-20.50,-40.95,0.3],[-20.72,-40.95,0.3]];
+    const tw = TW.flatMap(t => Array(Math.round(t[2] * 10)).fill(t));
     let guard = 0;
-    while (byType[3].length < 100 && guard++ < 20000) {
-      const r = rng(), south = r < 0.25, west = r >= 0.25 && r < 0.38;
-      const lat = south ? -20.60 + gauss() * 0.05 : west ? -20.38 + gauss() * 0.035 : -20.30 + gauss() * 0.06;
-      const lon = south ? -40.46 + gauss() * 0.04 : west ? -40.50 + gauss() * 0.04 : -40.32 + gauss() * 0.05;
-      if (!onLand(lat, lon) || gdist([lat, lon], CORE) > 0.45) continue;
-      if (byType[3].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.0105)) continue;
+    while (byType[3].length < 250 && guard++ < 80000) {
+      const r = rng(); let lat, lon;
+      if (r < 0.3) { lat = -20.31 + gauss() * 0.055; lon = -40.33 + gauss() * 0.05; }
+      else if (r < 0.8) { const t = tw[(rng() * tw.length) | 0]; lat = t[0] + gauss() * 0.028; lon = t[1] + gauss() * 0.028; }
+      else { const p = hwPts[(rng() * hwPts.length) | 0]; lat = p[0] + gauss() * 0.012; lon = p[1] + gauss() * 0.012; }
+      if (!onLand(lat, lon) || lat < REG.latMin || lat > REG.latMax || lon < REG.lonMin || lon > REG.lonMax) continue;
+      if (byType[3].some(s => gdist([s.lat, s.lon], [lat, lon]) < 0.0085)) continue;
       addNode(3, lat, lon);
     }
   }
@@ -144,10 +159,10 @@
   byType[0].forEach(s => { const h = nearest(s, byType[1]); addEdge(s, h[0], 0); if (rng() < 0.3) addEdge(s, h[1], 0); });
   byType[2].forEach(d => { const h = nearest(d, byType[1]); addEdge(h[0], d, 1); addEdge(h[1], d, 1); });
   {
-    // each point of sale goes to its nearest DC with room (at most 26 stores per DC)
+    // each point of sale goes to its nearest DC with room (at most 62 stores per DC)
     const load = new Map(byType[2].map(d => [d, 0]));
     const order = byType[3].slice().sort((p, q) => gdist([p.lat, p.lon], [nearest(p, byType[2])[0].lat, nearest(p, byType[2])[0].lon]) - gdist([q.lat, q.lon], [nearest(q, byType[2])[0].lat, nearest(q, byType[2])[0].lon]));
-    order.forEach(p => { const d = nearest(p, byType[2]).find(x => load.get(x) < 26); load.set(d, load.get(d) + 1); addEdge(d, p, 2); });
+    order.forEach(p => { const d = nearest(p, byType[2]).find(x => load.get(x) < 62); load.set(d, load.get(d) + 1); addEdge(d, p, 2); });
   }
   const edgesByKind = [0, 1, 2].map(k => edges.filter(e => e.kind === k));
   nodes.forEach(n => { n.out = edges.filter(e => e.a === n); n.in = edges.filter(e => e.b === n); });
@@ -189,15 +204,15 @@
   // ---------- camera / projection ----------
   let W = 0, H = 0, dpr = 1, cx = 0, cy = 0, K = 1000, F = 1500, TILT = 0.9, ca = 1, sa = 0, LAT0 = -20.42, LON0 = -40.42, Z = 1;
   function setCamera(t) {
-    const base = Math.max(W * 1.08, H * 0.95) * 1.18;
+    const base = Math.max((W - dockW) * 1.08, H * 0.95) * 0.92;
     const intro = reduce ? 1 : easeOut(span(t, 0, 5));
     K = base * lerp(0.78, 1, intro) * (1 + 0.035 * Math.sin(t * 0.045));
     TILT = lerp(0.55, 0.92, reduce ? 1 : ease(span(t, 0, 5.5))) + 0.025 * Math.sin(t * 0.06);
     ca = Math.cos(TILT); sa = Math.sin(TILT);
     F = 1.15 * Math.max(W, H);
-    LAT0 = -20.49 + 0.012 * Math.sin(t * 0.05);
-    LON0 = -40.41 + (W < H ? 0.03 : 0) + 0.015 * Math.sin(t * 0.037);
-    cx = W * 0.5; cy = (H - dockH) * (W < H ? 0.55 : 0.52);
+    LAT0 = -20.58 + 0.012 * Math.sin(t * 0.05);
+    LON0 = -40.66 + (W < H ? 0.06 : 0) + 0.015 * Math.sin(t * 0.037);
+    cx = (W - dockW) * 0.5; cy = (H - dockH) * (W < H ? 0.55 : 0.53);
     Z = K / 1500;
   }
   // project (lat, lon, height in plane px) -> [sx, sy, scale]
@@ -210,10 +225,14 @@
   const planeLen = (a, b) => gdist([a.lat, a.lon], [b.lat, b.lon]) * K;
 
   const dockEl = document.querySelector('.dock');
-  let dockH = 0;
+  let dockH = 0, dockW = 0;
   function measureDock() {
-    dockH = dockEl ? dockEl.getBoundingClientRect().height : 0;
+    const r = dockEl ? dockEl.getBoundingClientRect() : { width: 0, height: 0, left: 0 };
+    const side = r.width > 0 && r.width < window.innerWidth * 0.6;   // wide screens: panel on the right
+    dockW = side ? window.innerWidth - r.left : 0;
+    dockH = side ? 0 : r.height;
     document.documentElement.style.setProperty('--dock-h', Math.round(dockH) + 'px');
+    document.documentElement.style.setProperty('--dock-w', Math.round(dockW) + 'px');
   }
   function resize() {
     measureDock();
@@ -292,7 +311,8 @@
     const portrait = W < H;
     const xs = portrait ? [0.14, 0.38, 0.62, 0.86] : [0.1, 0.27, 0.73, 0.9];
     const y = portrait ? H * 0.135 : H * 0.18;
-    MAINS.forEach(m => { m.x = W * xs[m.ech]; m.y = y + Math.sin(t * 0.8 + m.ech) * 3; });
+    const avail = W - dockW;
+    MAINS.forEach(m => { m.x = avail * xs[m.ech]; m.y = y + Math.sin(t * 0.8 + m.ech) * 3; });
   }
 
   let matAcc = 0, infoAcc = 0, beamAcc = 0;
@@ -309,7 +329,7 @@
     inv:  { v: 33.8, target: 26.9, dip: 0, f: v => v.toFixed(1), good: -1, hist: [] },
     cts:  { v: 2.61, target: 2.29, dip: 0, f: v => '$' + v.toFixed(2), good: -1, hist: [] },
     co2:  { v: 0.92, target: 0.78, dip: 0, f: v => v.toFixed(2), good: -1, hist: [] },
-    dec:  { v: 4700 + ((Math.random() * 900) | 0), f: v => fmt(Math.round(v)), good: 1, hist: [] }
+    dec:  { v: 8900 + ((Math.random() * 1400) | 0), f: v => fmt(Math.round(v)), good: 1, hist: [] }
   };
   function tickKpis() {
     ['fill', 'otif', 'inv', 'cts', 'co2'].forEach(k => {
@@ -379,7 +399,7 @@
       command(dc);
       stores.forEach((p, i) => setTimeout(() => spawnMat(posEdge(p)), i * 90));
       const routes = Math.max(2, Math.round(stores.length / 5));
-      log('alloc', `${dc.name} store wave: ${stores.length} PoS on ${routes} routes, ${pct(stores.length, 100)}% of the network`);
+      log('alloc', `${dc.name} store wave: ${stores.length} PoS on ${routes} routes, ${pct(stores.length, byType[3].length)}% of the network`);
     } },
     { w: 2.6, run(now) { // demand spike at a PoS, covered by the nearest other DC
       const p = pick(byType[3]), dA = dcOf(p);
@@ -425,7 +445,7 @@
       outs.forEach(e => { e.hi = 1; e.hiC = C.ionHi; burst(e, 3, 180, 300); });
       log('net', `Hub balance ${h1.name} ${share}% / ${h2.name} ${100 - share}% of inbound; ${outs.length} DC lanes shifted to ${other.name}`);
     } },
-    { w: 0.8, run() {    // forecast refresh: demand signals from all 100 PoS, then the 5 DCs
+    { w: 0.8, run() {    // forecast refresh: demand signals from every PoS, then the DCs
       byType[3].forEach(p => setTimeout(() => spawnInfo(posEdge(p), true), rand(0, 900)));
       setTimeout(() => byType[2].forEach(d => spawnInfo(hubEdge(d), true)), 1000);
       log('plan', `Forecast refreshed: ${byType[3].length} PoS → ${byType[2].length} DCs → ${byType[1].length} hubs; error ${rand(6.5, 9.5).toFixed(1)}%`);
@@ -592,7 +612,7 @@
         ctx.fillStyle = rgba(col, 0.18); ctx.beginPath(); ctx.ellipse(x, y, 16 * g, 16 * g * ca, 0, 0, TAU); ctx.fill();
       }
       if (n.hot > 0.05) { ctx.globalAlpha = n.a * n.hot * 0.6; ctx.drawImage(SPR_INFO, x - 14 * g, y - 14 * g, 28 * g, 28 * g); ctx.globalAlpha = n.a; }
-      const sz = [6.5, 10, 9, 3.4][n.type] * g;
+      const sz = [6.5, 10, 9, 3.0][n.type] * g;
       const gy = n.type === 3 ? y : y - sz * 0.9;
       glyph(n.type, x, gy, sz);
       ctx.fillStyle = n.type === 3 ? rgba(C.ionHi, 0.9) : '#08182F'; ctx.fill();
@@ -654,7 +674,7 @@
     }
 
     // --- emblem intro, split, and the four orchestration agents ---
-    const ecx = W / 2, ecy = H * 0.46;
+    const ecx = (W - dockW) / 2, ecy = H * 0.46;
     const k0 = Math.min(W, H) * 0.2 / IR, k1 = rAgent / DR;
     if (!reduce && t < T_HOLD) {
       const intro = easeOut(span(t, 0.2, T_LOGO + 0.2)), sc = k0 * lerp(0.82, 1, intro), Rr = IR * sc;
